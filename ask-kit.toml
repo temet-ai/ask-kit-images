@@ -1,0 +1,68 @@
+id = "temet.images"
+name = "images"
+version = "0.1.0"
+min_ask_kit = "0.2.0"
+requires = ["python3", "tesseract"]
+says = "what an image file shows, answered in text so the caller never loads the pixels: a screenshot, a render, a photo, a drawing or plan, a chart, a page or app screen, or a folder of frames; where something is in it (by grid cell such as B3, by numbered mark, by pixel); the text in it with each line's place (OCR); colours at points, where a colour appears, and contrast ratios; how dark, light or blurred a part is; whether two images line up and what changed between them (shift in pixels, changed regions); a contact sheet of many frames; numbered marks over a page's elements or the desktop's windows; PASS or FAIL per feature between a reference and a render or new version; and a review of a page or screen at phone and desktop widths"
+keywords = ["\\.(png|jpe?g|webp|gif)\\b", "images?", "pictures?", "photos?", "screenshots?", "renders?", "frames?", "ocr", "contact sheet", "grid cell", "crop", "diff (the |two )?(images|pictures|screenshots)", "shifted", "aligned?", "blurr?(y|ed)", "what does (this|the) (image|picture|screenshot|render|frame|photo) show"]
+patterns = ['\.(png|jpe?g|webp|gif)\b.*\b(show|say|read|text|where|which|colou?r|contrast|blur|dark|differ|match|align|shift|compare|look)', '\b(compare|diff)\b.*\b(image|picture|screenshot|render|photo|frame)s?\b', '\bcontact sheet\b', '\b(ocr|read the text (in|on|from))\b.*\b(image|picture|screenshot|photo|scan)\b']
+route_hint = "a question about an image file that exists (what it shows, where something is in it, its text, colours, contrast, blur, how two images differ or line up, PASS or FAIL against a reference, a review of screenshots) is images; it answers in text with grid cells, marks and pixels so the caller never reads the image; taking a fresh screenshot of a page and measuring its layout (overflow, console errors) is browser, and images calls browser, chrome and screens for a fresh capture when the question is how something looks now; capturing a native app at an exact size or recording a clip is screens; making or editing an image is imagegen; what is on the desktop and operating windows is desktop; rendering a Blender model and judging that render while working on the model is blender, and two image files already on disk are images; a CAD drawing read from its PDF's vectors is drawings, a drawing that is only a picture (PNG, JPEG, a scan or a screenshot of one) is images; checking a model against phone video is footage"
+cite = "the image path, a grid cell (B3) or mark number with pixels from the rulers, the script whose numbers the answer used, and the annotated copy's path"
+instructions = "instructions.md"
+bench = "bench/questions.json"
+acts = [
+  "img.save: copies an annotated copy, crop or contact sheet to a path the caller names, outside the kit's own scratch folder",
+]
+reads = ["tesseract", "identify", "magick compare", "exiftool"]
+
+[[settings]]
+key = "IMAGES_CWD"
+about = "the calling agent's folder, so a relative image path in a question resolves where the caller meant"
+detect = ["pwd"]
+
+[[settings]]
+key = "CLAUDE_BIN"
+about = "the claude executable; look, compare and review send image files to a vision model through `claude -p` on the person's own Claude account, with only the Read tool"
+detect = ["node", "-e", "const fs=require('fs'),p=require('path'),h=require('os').homedir();const c=[];const mise=process.env.MISE_DATA_DIR||p.join(h,'.local/share/mise');c.push(p.join(mise,'installs/claude/latest/claude'));for(const d of (process.env.PATH||'').split(p.delimiter))c.push(p.join(d,'claude'));c.push(p.join(h,'.local/bin/claude'),p.join(h,'.claude/local/claude'),'/usr/local/bin/claude','/usr/bin/claude');const f=c.find(x=>{try{return fs.statSync(x).isFile()&&(fs.accessSync(x,fs.constants.X_OK),true)}catch{return false}});if(f)console.log(fs.realpathSync(f))"]
+
+[[settings]]
+key = "PLAYWRIGHT_MODULE"
+about = "the folder of a Node playwright or playwright-core package, for numbered marks over a page's elements (marks with url); everything else works without it"
+detect = ["node", "-e", "const fs=require('fs'),p=require('path'),h=require('os').homedir();const c=[];const mise=process.env.MISE_DATA_DIR||p.join(h,'.local/share/mise');try{for(const v of fs.readdirSync(p.join(mise,'installs/npm-playwright')).sort().reverse())c.push(p.join(mise,'installs/npm-playwright',v,'node_modules/playwright'))}catch{}for(const r of ['/usr/lib/node_modules','/usr/local/lib/node_modules',p.join(process.execPath,'../../lib/node_modules')])for(const n of ['playwright-core','playwright'])c.push(p.join(r,n));const f=c.find(d=>fs.existsSync(p.join(d,'package.json')));if(f)console.log(f)"]
+
+[[settings]]
+key = "BROWSER_EXECUTABLE"
+about = "a Chromium or Chrome binary for page marks; left empty, the newest Playwright build under ~/.cache/ms-playwright, then /usr/bin/chromium and Google Chrome"
+default = ""
+
+[[settings]]
+key = "TASTE_FILE"
+about = "a file of the owner's recorded verdicts on visual work; review names the ones a screen runs into. Found as the first Markdown file in ~/.claude/taste; left empty, review judges against its own list only"
+detect = ["sh", "-c", "for f in \"$HOME\"/.claude/taste/*.md; do [ -f \"$f\" ] && echo \"$f\" && break; done; true"]
+
+[[build]]
+command = ["sh", "build.sh"]
+
+[[sources]]
+kind = "module"
+name = "img"
+module = "images.mjs"
+api = "api.d.ts"
+
+[[roles]]
+name = "describe"
+when = "a question about what one or more images show, where something is in them, their text, colours, lightness or blur, or how two images differ or line up"
+patterns = ["\\b(what|where|which|how many|is there|does)\\b.*\\b(image|picture|screenshot|render|photo|frame|drawing|plan)s?\\b", "\\.(png|jpe?g|webp|gif)\\b"]
+instructions = "roles/describe.md"
+
+[[roles]]
+name = "compare"
+when = "a check of a candidate (a render, screenshot or new version) against a reference (a drawing, photo, frame of video or design), feature by feature, PASS or FAIL"
+patterns = ["\\b(compare|check|match(es)?|against)\\b.*\\b(reference|drawing|photo|render|frame|design|mock-?up)\\b", "\\bpass or fail\\b"]
+instructions = "roles/compare.md"
+
+[[roles]]
+name = "screen-review"
+when = "a review of a page or app screen as a person sees it, at phone and desktop widths: what is broken, cut off, cramped, wasted or off"
+patterns = ["\\breview\\b.*\\b(page|screen|screenshots?|ui|layout|site)\\b", "\\b(phone|mobile|desktop) (and|or) (phone|mobile|desktop)\\b.*\\b(look|review|check)\\b"]
+instructions = "roles/screen-review.md"

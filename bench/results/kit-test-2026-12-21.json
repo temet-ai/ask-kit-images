@@ -1,0 +1,184 @@
+{
+  "kit": "images",
+  "bench": "/home/unit/.config/ask-kit/kits/images/bench/questions.json",
+  "at": "2026-12-21T19:56:55.513Z",
+  "summary": [
+    {
+      "backend": "agy-hydrogen-low",
+      "passed": 15,
+      "of": 15,
+      "medianSeconds": 22,
+      "costUsd": 0,
+      "cells": 25,
+      "medianCells": 2,
+      "noModel": 2
+    }
+  ],
+  "results": [
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "plan-red",
+      "pass": true,
+      "seconds": 23,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "Two thin, parallel vertical lines on the right side of the plan are drawn red, running **up-down** (vertically).\n\n**Evidence:**\n- **Image:** [`plan-check.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/plan-check.jpg) (1400×947 px, `info`).\n- **Grid cells & pixel range (`colour`, `find: \"#ff0000\"`, `tolerance: 80`):** Cells **F3:F5** (756 px in **F4**, 540 px in **F5**, 17 px in **F3**; 1,313 px total), spanning **x = 1160–1178, y = 565–895** (centre `[1168, 728]`, two vertical groups).\n- **Visual confirmation (`look` on gridded copy [`plan-check-grid-acdbdf.jpg`](file:///home/unit/.local/state/ask-kit/images/2026-12-21/plan-check-grid-acdbdf.jpg)):** Confirmed as two thin, parallel vertical red lines running up-down in column F (lower F3, through F4, upper F5) at x ≈ 1160–1178, y ≈ 565–895. No label on the plan identifies what the red lines represent (e.g., wall, opening, or check mark)."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "layers-labels",
+      "pass": true,
+      "seconds": 41,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "**Four labels:**\n1. **Top-left:** `base_day` (cell B1, ~x 410–515 px, y 20–35 px; seen via `look`, `ocr` read `base day` at x 402, y 18).\n2. **Top-right:** `base_night: dusk, every lamp off` (cells E1–F1, ~x 1170–1545 px, y 20–35 px; seen via `look`, `ocr` read `base night: dusk, every lamp off` at x 402–1544, y 18, 87% conf).\n3. **Bottom-left:** `base_night with each light_ layer screened over it` (cells A3–C3, ~x 175–740 px, y 640–650 px; seen via `look`, `ocr` read `base night with each screened over it` at x 174, y 634, 90% conf).\n4. **Bottom-right:** `zone_s1, zone_s3 and zone_z1 tinted over base_day` (cells E3–G3, ~x 1050–1665 px, y 640–650 px; seen via `look`, `ocr` read `zone_s3 and zone_z1 tinted over base_day` at x 1164, y 634, 83% conf).\n\n**Darkest tile:**\n- **Top-right** (`base_night: dusk, every lamp off`) is the darkest tile.\n- Measured by `measure` (2×2 grid): `B1` (top-right) has mean CIE L\\* lightness **27.3**, compared to `A2` (bottom-left) **31.8**, `A1` (top-left) **38.7**, and `B2` (bottom-right) **38.7**. Visually confirmed by `look`.\n\n**Files & scripts used:**\n- Source image: [layers.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/layers.jpg) (1816×1248 JPEG, `info`).\n- Annotated copy: [layers-grid-92fa6c.jpg](file:///home/unit/.local/state/ask-kit/images/2026-12-21/layers-grid-92fa6c.jpg) (`grid`, 7×5 cells).\n- Scripts run: `info`, `measure`, `ocr`, `grid`, `look`. No files were modified."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "layers-tint",
+      "pass": true,
+      "seconds": 30,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "The bottom-right tile in **F4** (captioned `\"zone_s1, zone_s3 and zone_z1 tinted over base_day\"`) has the areas tinted blue and red. Within that tile, the red-tinted area is in the upper-left part of the house (the deck and living area), at roughly **x 1290–1450, y 830–930** in **F4**.\n\n**Evidence:**\n- **Image:** [`layers.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/layers.jpg) (1816×1248 px, 7×5 grid `A1:G5`, via `info`).\n- **Annotated copy:** [`layers-grid-92fa6c.jpg`](file:///home/unit/.local/state/ask-kit/images/2026-12-21/layers-grid-92fa6c.jpg) (via `grid`).\n- **Seen (`look` on the grid copy):** Identified **F4** as the tile with blue and red tints, with the red-tinted region in the upper-left part of the house (deck and living area) around ruler **x 1300–1450, y 840–930**.\n- **Measured (`colour` on `layers.jpg`):**\n  - `find: \"#ff0000\", tolerance: 120`: 6,313 of 6,366 matching pixels fall in **F4**, with the main group at **x 1290–1450, y 830–930** (centre `[1368, 879]`).\n  - `find: \"#0000ff\", tolerance: 120`: 0 pixels matched pure `#0000ff` within tolerance 120 (the blue tint in **F4** is softer/muted and was identified visually by `look`)."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "rota",
+      "pass": true,
+      "seconds": 50,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "**Wednesday shift:** **Cpl. Angua** and **Lance-Cst. Dorfl** (Wednesday 23 December).  \n**Shift start:** **21:00**.\n\n### Evidence\n- **Image:** [/home/unit/.config/ask-kit/kits/images/bench/images/watch-rota.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/watch-rota.jpg) (900×420 px, `info`).\n- **Annotated copy:** [/home/unit/.local/state/ask-kit/images/2026-12-21/watch-rota-grid-5bef0e.jpg](file:///home/unit/.local/state/ask-kit/images/2026-12-21/watch-rota-grid-5bef0e.jpg) (11×5 grid, `grid`).\n- **Measured (`ocr`):**\n  - `\"Wednesday 23 December: Cpl. Angua, Lance-Cst. Dorfl\"` — cells **A3:H3**, box `x: 40, y: 199, width: 544, height: 21` (90% confidence).\n  - `\"Shift starts 21:00, keys from the desk sergeant\"` — cells **A3:G4**, box `x: 41, y: 239, width: 452, height: 21` (92% confidence).\n- **Seen (`look` on the gridded copy):** Visually confirmed both lines in cells **A3:H3** and **A3:G3**, with `\"21:00\"` readable.\n- **Not found / not applicable:** Nothing was missing from the notice for this question; no files were modified."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "drawing-figures",
+      "pass": true,
+      "seconds": 21,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "**1200**, **1500**, **1900** (left to right; no units shown).\n\n- **Image:** [`/home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg) (1400×933 px, 8×5 grid via `info`)\n- **Annotated copy:** [`/home/unit/.local/state/ask-kit/images/2026-12-21/drawing-grid-1ce12d.jpg`](file:///home/unit/.local/state/ask-kit/images/2026-12-21/drawing-grid-1ce12d.jpg) (`grid`)\n- **Measured (`ocr` on `A1:H1`):** `\"1200 1500 1900\"` at `x: 465, y: 155, width: 763, height: 19` (`C1:H1`), 96% confidence.\n- **Seen (`look`):**\n  - **1200** in **C1** (centred around `x ≈ 490, y ≈ 163`)\n  - **1500** in **E1** (centred around `x ≈ 804, y ≈ 163`)\n  - **1900** in **G1** (centred around `x ≈ 1202, y ≈ 163`)"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "shift",
+      "pass": true,
+      "seconds": 12,
+      "costUsd": null,
+      "cells": 1,
+      "noModel": false,
+      "missing": [],
+      "answer": "No, they do not line up: [drawing-shifted.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing-shifted.jpg) is shifted **3 px right and 0 px down** relative to [drawing.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg).\n\n- **Measured size & format (`info`)**: Both images are `1400x933` JPEG (`8x5` grid).\n- **Measured alignment (`diff`)**:\n  - `aligned`: `false`\n  - `shift`: `dx: 3`, `dy: 0` (`sure: 240.4`; \"B lies 3 px right and 0 px down of A\")\n  - `partsChecked`: `39`, `partsShiftedOtherwise`: `[]` (uniform shift across the whole image)\n  - `changedShare`: `0`, `regions`: `[]` (no remaining differences above threshold `40` once the 3 px shift is undone)\n- **Annotated copy**: [drawing-diff-7edc28.png](file:///home/unit/.local/state/ask-kit/images/2026-12-21/drawing-diff-7edc28.png)\n\nNo files were modified."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "edited",
+      "pass": true,
+      "seconds": 26,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "The **\"FRONT ROOM\"** label was removed in [`drawing-edited.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing-edited.jpg) in cells **F5:G5** (around **x = 945–1206, y = 855–891**).\n\n### Evidence\n- **Measured diff (`diff`):**\n  - Both [`drawing.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg) and [`drawing-edited.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing-edited.jpg) are `1400x933` (`8x5` grid) and aligned with `dx = 0, dy = 0` (`sure: 240.7`).\n  - Only **1** changed region was found (mark **1**): `box: { x: 945, y: 855, width: 261, height: 36 }`, cells **F5:G5**, `2686` pixels (`changedShare: 0.00206` at `threshold: 40`).\n  - Annotated diff image: [`drawing-diff-cae8ba-marks-af4594.png`](file:///home/unit/.local/state/ask-kit/images/2026-12-21/drawing-diff-cae8ba-marks-af4594.png).\n- **Measured text (`ocr`):**\n  - In [`drawing.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg) (`F5:G5`), `ocr` detected `\"FRONT ROOM\"` at `{ x: 950, y: 859, width: 247, height: 28 }` (`conf: 92`).\n  - In [`drawing-edited.jpg`](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing-edited.jpg) (`F5:G5`), `ocr` detected no text.\n- **Visual confirmation (`look` on `crop`s of `F5:G5`):**\n  - `\"FRONT ROOM\"` (at roughly `x: 948–1198, y: 859–886` on the rulers) is present in [`drawing-crop-28d5d1.jpg`](file:///home/unit/.local/state/ask-kit/images/2026-12-21/drawing-crop-28d5d1.jpg) a"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "compare-edited",
+      "pass": true,
+      "seconds": 20,
+      "costUsd": null,
+      "cells": 1,
+      "noModel": false,
+      "missing": [],
+      "answer": "**VERDICT: FAIL** — [drawing-edited.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing-edited.jpg) does not match the reference [drawing.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg): the **\"FRONT ROOM\"** label is missing.\n\n### Per-feature comparison (`compare`)\n- **PASS** — Red ruler ticks (top and left edges): same values and positions.\n- **PASS** — Overall top dimension line: starts at the same point and runs to the right edge in both.\n- **PASS** — Dimension chain `1200` / `1500` / `1900`: same labels, tick positions, and spacing.\n- **PASS** — Top-left wall block: same corner, thickness, and end point near `x ≈ 630`.\n- **PASS** — Opening between the walls (thin line at mid-thickness): present, same span.\n- **PASS** — Top-right wall block: starts at `x ≈ 980` and runs off to the right in both.\n- **PASS** — Left wall (double line running down): same thickness and position.\n- **PASS** — `4700` vertical dimension with its top tick: same position, text rotated the same way.\n- **PASS** — Dash-dot line at `x ≈ 1237`: same position and dash pattern.\n- **PASS** — `\"loft over\"` label: same text and position.\n- **FAIL** — `\"FRONT ROOM\"` label: present in [drawing.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg) at cells `F5:G5` (`x: 945, y: 855, width: 261, height: 36`, mark `1`), missing in [drawing-edited.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/drawing-edited.jpg).\n\n### Measureme"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "compare-render-ref",
+      "pass": true,
+      "seconds": 16,
+      "costUsd": null,
+      "cells": 1,
+      "noModel": false,
+      "missing": [],
+      "answer": "**Refused:** `scripts.run(\"compare\")` refused the comparison because the requested reference ([model-render.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/model-render.jpg), 1300×830 JPEG, `8x5` grid from `info`) is a 3D render (an isometric cutaway with hedges, a fence, and furniture), not a drawing, photo, video frame, or design. Checking the candidate against a render would only show that the model agrees with itself.\n\nThe other file ([ground-floor-plan.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/ground-floor-plan.jpg), 1080×830 JPEG, `7x5` grid from `info`) is a real drawing sheet. To run a valid comparison, pass `ground-floor-plan.jpg` as the reference and `model-render.jpg` as the candidate."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "marks-list",
+      "pass": true,
+      "seconds": 20,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "Three things are marked on the cottage picture in [marks.jpg](file:///home/unit/.config/ask-kit/kits/images/bench/images/marks.jpg) (1400×875 px, JPEG, `info`):\n\n1. **Wi-Fi point** (red dot): marks a spot inside next to the blue sofa, in cell **D2** at about **x 545, y 288 px**.\n2. **Gate camera** (blue dot): marks a spot near the front path by the garden edge, in cell **D3** at about **x 566, y 398 px**.\n3. **Garden beam** (orange outlined rectangle): marks the flower bed in front of the cottage's ground floor, spanning cells **C3–D3** at roughly **x 435–655, y 433–507 px** (centre near x 545, y 470 px).\n\n**Evidence:**\n- Seen by `look` (`haiku`) on the 8×5 gridded copy [marks-grid-de6051.jpg](file:///home/unit/.local/state/ask-kit/images/2026-12-21/marks-grid-de6051.jpg) produced by `grid`.\n- Looked for numbered marks and found none; each mark is labelled by name instead."
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "page-overflow",
+      "pass": true,
+      "seconds": 23,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "**Yes.** The \"Restrictions\" table in cells **E4** and **E5** runs past the right edge of the panel at **x ≈ 390 px** and is cut off there.\n\n### Evidence\n- **What is cut off:** In **E4**, the `\"Restri…\"` header and `\"by app…\"` text are clipped at the right edge; in **E5**, `\"by app…\"` is clipped and `\"closed\"` sits at the edge (`look` on the grid copy).\n- **Where:** Along the right edge of column **E** (cells **E4** and **E5**, spanning x ≈ 312–390 px, y ≈ 230–384 px; clip line at ruler **x ≈ 390 px**).\n- **What was looked for and not found:** Nothing else in the screenshot is cut off at the right edge—the title band in **E1** and the remaining rows (**E2–E11**) end cleanly at the same clip line, and nothing extends past x = 390 px.\n\n### Sources & Scripts\n- **Image:** [library-390.png](file:///home/unit/.config/ask-kit/kits/images/bench/images/library-390.png) (`info`: 390×844 px, PNG, RGB, lightness 86.9, 5×11 grid)\n- **Annotated copy:** [library-390-grid-328661.png](file:///home/unit/.local/state/ask-kit/images/2026-12-21/library-390-grid-328661.png) (`grid`: A1–E11, each cell 78×77 px)\n- **Vision check:** `look` on the grid copy (`haiku`)"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "screen-review",
+      "pass": true,
+      "seconds": 49,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "**Summary:** Both widths have layout, hierarchy, and copy/style issues; the phone view also clips the table horizontally, and the desktop view leaves most of the viewport empty.\n\n### Phone ([library-390.png](file:///home/unit/.config/ask-kit/kits/images/bench/images/library-390.png), 390×844 px)\nAnnotated copy: [library-390-grid-328661.png](file:///home/unit/.local/state/ask-kit/images/2026-12-21/library-390-grid-328661.png) (`grid`, 5×11 cells, 78×77 px each)\n\n- **block — Clipped table:** In `E4:E5` (x 393–447, y 270–415), the \"Restricted section\" column overflows the right edge; `\"Restri…\"`, `\"by app…\"`, and `\"closed\"` are cut off (`review`).\n- **fix — Small tap target:** In `A6` (x 77–229, y 464–501), the \"Ask the Librarian\" button is ~37 px tall (under 44 px) (`review`).\n- **fix — Header colour:** In `A1:E1` (x 57–447, y 42–107), the header band uses a dark brown fill (`review`).\n- **fix — Typo/label:** In `A4:A5` (x 77–170, y 390), row 3 reads `\"Octeday\"` (`review`).\n- **note — Low-contrast / joke copy:** In `A6` (x 77–390, y 436–448), `\"Last updated by the Bursar, who was not entirely sure.\"` is small grey text on cream; in `A2:A3` (x 77–413, y 210–250), `\"The Librarian asks readers to keep to the hours below and to leave bananas at the desk.\"` (`review`).\n- **note — Inverted heading hierarchy:** The page title `\"Unseen University Library\"` (~20 px) is smaller than `\"Opening hours\"` (~24 px) (`review`).\n- **note — Wasted space:** `A7:E11` (y 500–844) is ~340 px of empty"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "note-contrast",
+      "pass": true,
+      "seconds": 22,
+      "costUsd": null,
+      "cells": 2,
+      "noModel": false,
+      "missing": [],
+      "answer": "**No, not by WCAG normal-text standards (3.24:1 contrast, failing AA 4.5:1), though it is visually legible** and reads: *\"Last updated by the Bursar, who was not entirely sure.\"*\n\n### Evidence\n- **Image:** `/home/unit/.config/ask-kit/kits/images/bench/images/library-1440.png` (1440×800 PNG, 9×5 grid, `info`).\n- **Location & text (seen):** The grey note sits in cells **B3:D3** (approx. **x 234–552, y 375** in ruler pixels), between the table (`Octeday...`) and the *\"Ask the Librarian\"* button (`look` on the 2× enlarged crop `/home/unit/.local/state/ask-kit/images/2026-12-21/library-1440-crop-cdf96c.png`; `ocr` only partially caught `\"ydated by\"` at `x 281, y 372`, 78% confidence).\n- **Contrast (measured):** `colour` on `box: \"235,365,300,25\"` (**B3:D3**) measured the page background at **`#f6f1e7`** (86.8% share) and the grey text at **`#8a8581`** (6.4% share), giving a contrast ratio of **3.24:1** (`AA normal text (4.5)`: `false`, `AA large text (3)`: `true`, `AAA normal text (7)`: `false`).\n- **Annotated copies:**\n  - Grid: `/home/unit/.local/state/ask-kit/images/2026-12-21/library-1440-grid-9f0cf9.png`\n  - Crop: `/home/unit/.local/state/ask-kit/images/2026-12-21/library-1440-crop-cdf96c.png`"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "diff-shot",
+      "pass": true,
+      "seconds": 1,
+      "costUsd": null,
+      "cells": 1,
+      "noModel": true,
+      "missing": [],
+      "answer": "{\n \"a\": \"/home/unit/.config/ask-kit/kits/images/bench/images/drawing.jpg\",\n \"b\": \"/home/unit/.config/ask-kit/kits/images/bench/images/drawing-shifted.jpg\",\n \"size\": \"1400x933\",\n \"bScaled\": null,\n \"shift\": {\n  \"dx\": 3,\n  \"dy\": 0,\n  \"sure\": 240.4,\n  \"says\": \"B lies 3 px right and 0 px down of A\"\n },\n \"aligned\": false,\n \"partsChecked\": 39,\n \"partsShiftedOtherwise\": [],\n \"changedShare\": 0,\n \"threshold\": 40,\n \"regions\": [],\n \"path\": \"/home/unit/.local/state/ask-kit/images/2026-12-21/drawing-diff-7edc28.png\",\n \"grid\": \"8x5\",\n \"note\": \"the shift is found from edges by phase correlation over the whole picture and over 8x6 parts; regions are what still differs after undoing that shift, numbered on the picture\"\n}"
+    },
+    {
+      "backend": "agy-hydrogen-low",
+      "id": "ocr-shot",
+      "pass": true,
+      "seconds": 1,
+      "costUsd": null,
+      "cells": 1,
+      "noModel": true,
+      "missing": [],
+      "answer": "{\n \"file\": \"/home/unit/.config/ask-kit/kits/images/bench/images/watch-rota.jpg\",\n \"region\": \"whole image\",\n \"grid\": \"11x5\",\n \"lines\": [\n  {\n   \"text\": \"ANKH-MORPORK CITY WATCH\",\n   \"box\": {\n    \"x\": 40,\n    \"y\": 50,\n    \"width\": 437,\n    \"height\": 20\n   },\n   \"cells\": \"A1:F1\",\n   \"conf\": 91\n  },\n  {\n   \"text\": \"Pseudopolis Yard, night rota\",\n   \"box\": {\n    \"x\": 42,\n    \"y\": 109,\n    \"width\": 273,\n    \"height\": 21\n   },\n   \"cells\": \"A2:D2\",\n   \"conf\": 92\n  },\n  {\n   \"text\": \"Tuesday 22 December: Sgt. Colon, Cpl. Nobbs\",\n   \"box\": {\n    \"x\": 40,\n    \"y\": 159,\n    \"width\": 456,\n    \"height\": 21\n   },\n   \"cells\": \"A2:G3\",\n   \"conf\": 91\n  },\n  {\n   \"text\": \"Wednesday 23 December: Cpl. Angua, Lance-Cst. Dorfl\",\n   \"box\": {\n    \"x\": 40,\n    \"y\": 199,\n    \"width\": 544,\n    \"height\": 21\n   },\n   \"cells\": \"A3:H3\",\n   \"conf\": 90\n  },\n  {\n   \"text\": \"Shift starts 21:00, keys from the desk sergeant\",\n   \"box\": {\n    \"x\": 41,\n    \"y\": 239,\n    \"width\": 452,\n    \"height\": 21\n   },\n   \"cells\": \"A3:G4\",\n   \"conf\": 92\n  },\n  {\n   \"text\": \"Notice 4471, posted by Cmdr. Vimes\",\n   \"box\": {\n    \"x\": 41,\n    \"y\": 368,\n    \"width\": 258,\n    \"height\": 15\n   },\n   \"cells\": \"A5:D5\",\n   \"conf\": 92\n  }\n ],\n \"lineCount\": 6,\n \"text\": \"ANKH-MORPORK CITY WATCH\\nPseudopolis Yard, night rota\\nTuesday 22 December: Sgt. Colon, Cpl. Nobbs\\nWednesday 23 December: Cpl. Angua, Lance-Cst. Dorfl\\nShift starts 21:00, keys from the desk sergeant\\nNotice 4471, posted by Cmdr. Vimes\",\n \"enlarged\": 2,\n \"inverted\": false,\n"
+    }
+  ]
+}

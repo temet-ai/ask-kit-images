@@ -1,0 +1,111 @@
+// Offline checks of the images kit's measurements on its bench pictures (no model, no network).
+//   node test/images.test.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { make } from "../images.mjs";
+
+const here = path.dirname(new URL(import.meta.url).pathname);
+const pics = path.join(here, "..", "bench", "images");
+process.env.ASK_KIT_STATE = fs.mkdtempSync(path.join(os.tmpdir(), "ask-kit-images-test-"));
+const img = make({ settings: { IMAGES_CWD: pics }, act: false });
+const t = [];
+const test = (name, fn) => t.push([name, fn]);
+
+test("info gives size, grid and token cost", async () => {
+  const r = await img.info("plan-check.jpg");
+  assert.equal(r.images[0].width, 1400);
+  assert.equal(r.images[0].grid, "7x5");
+  assert.ok(r.images[0].tokensIfRead > 1000);
+});
+
+test("grid writes an annotated copy no wider than 1568 px plus its rulers", async () => {
+  const r = await img.grid("layers.jpg");
+  assert.ok(fs.existsSync(r.path));
+  assert.equal(r.cols, 7);
+  assert.ok(r.shownScale < 1);
+});
+
+test("crop of a cell is the cell, enlarged when small", async () => {
+  const r = await img.crop("plan-check.jpg", { cells: "F4" });
+  assert.equal(r.cells, "F4");
+  assert.equal(r.box.x, 1000);
+  assert.ok(r.enlarged >= 2);
+});
+
+test("ocr reads the rota word for word, with places", async () => {
+  const r = await img.ocr("watch-rota.jpg");
+  assert.match(r.text, /Wednesday 23 December: Cpl\. Angua, Lance-Cst\. Dorfl/);
+  assert.match(r.text, /Notice 4471/);
+  assert.equal(r.lines[0].cells.startsWith("A1"), true);
+});
+
+test("ocr finds the figures on the drawing that page layout skips", async () => {
+  const r = await img.ocr("drawing.jpg");
+  for (const n of ["1200", "1500", "1900", "4700", "FRONT ROOM"]) assert.match(r.text, new RegExp(n));
+});
+
+test("colour finds the red wall of the plan check in column F", async () => {
+  const r = await img.colour("plan-check.jpg", { find: "#e04040", tolerance: 80 });
+  assert.ok(r.find.pixels > 1000);
+  assert.equal(r.find.groups[0].cells, "F3:F5");
+  assert.ok(Math.abs(r.find.box.x - 1159) < 8 && r.find.box.height > 300);
+});
+
+test("colour gives a WCAG contrast ratio", async () => {
+  const r = await img.colour(null, { pair: "#8a8580,#f6f1e7" });
+  assert.equal(r.contrast.ratio, 3.25);
+  assert.equal(r.contrast["AA normal text (4.5)"], false);
+});
+
+test("measure names the darkest quarter of the layers picture", async () => {
+  const r = await img.measure("layers.jpg", { cols: 2, rows: 2 });
+  assert.equal(r.darkest, "B1");
+});
+
+test("diff finds the 3 px shift and nothing else", async () => {
+  const r = await img.diff("drawing.jpg", "drawing-shifted.jpg");
+  assert.equal(r.shift.dx, 3);
+  assert.equal(r.shift.dy, 0);
+  assert.equal(r.partsShiftedOtherwise.length, 0);
+  assert.equal(r.regions.length, 0);
+});
+
+test("diff finds the covered label as a changed region", async () => {
+  const r = await img.diff("drawing.jpg", "drawing-edited.jpg");
+  assert.equal(r.shift.dx, 0);
+  assert.ok(r.regions.length >= 1);
+  const b = r.regions[0].box;
+  assert.ok(b.x < 1000 && b.x + b.width > 1150 && b.y < 870 && b.y + b.height > 880, JSON.stringify(b));
+});
+
+test("sheet folds a folder into one labelled image", async () => {
+  const r = await img.sheet(pics);
+  assert.ok(r.count >= 8);
+  assert.ok(fs.existsSync(r.path));
+});
+
+test("marks numbers given boxes and names their cells", async () => {
+  const r = await img.marks("plan-check.jpg", [{ label: "wall", box: { x: 1155, y: 560, width: 28, height: 336 } }]);
+  assert.equal(r.marks[0].n, 1);
+  assert.equal(r.marks[0].cells, "F3:F5");
+});
+
+test("save needs act", async () => {
+  await assert.rejects(img.save("plan-check.jpg", path.join(os.tmpdir(), "x.jpg")), /not in this ask/);
+});
+
+let failed = 0;
+for (const [name, fn] of t) {
+  try {
+    await fn();
+    console.log(`ok    ${name}`);
+  } catch (e) {
+    failed++;
+    console.log(`FAIL  ${name}\n      ${String(e.message).split("\n").join("\n      ")}`);
+  }
+}
+fs.rmSync(process.env.ASK_KIT_STATE, { recursive: true, force: true });
+console.log(`${t.length - failed}/${t.length} passed`);
+process.exit(failed ? 1 : 0);

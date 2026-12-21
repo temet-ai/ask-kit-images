@@ -1,0 +1,285 @@
+{
+ "models": [
+  {
+   "model": "haiku"
+  },
+  {
+   "model": "opus",
+   "effort": "low"
+  }
+ ],
+ "summary": [
+  {
+   "model": "haiku",
+   "kind": "describe",
+   "passed": 7,
+   "of": 7,
+   "seconds": 39,
+   "costUsd": 0.008284099999999999
+  },
+  {
+   "model": "haiku",
+   "kind": "compare",
+   "passed": 2,
+   "of": 3,
+   "seconds": 19.200000000000003,
+   "costUsd": 0.00511158
+  },
+  {
+   "model": "haiku",
+   "kind": "review",
+   "passed": 1,
+   "of": 1,
+   "seconds": 7,
+   "costUsd": 0.0014628100000000002
+  },
+  {
+   "model": "opus:low",
+   "kind": "describe",
+   "passed": 7,
+   "of": 7,
+   "seconds": 49.7,
+   "costUsd": 0.2706342
+  },
+  {
+   "model": "opus:low",
+   "kind": "compare",
+   "passed": 3,
+   "of": 3,
+   "seconds": 29.4,
+   "costUsd": 0.1554401
+  },
+  {
+   "model": "opus:low",
+   "kind": "review",
+   "passed": 1,
+   "of": 1,
+   "seconds": 10.4,
+   "costUsd": 0.0468896
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "id": "plan-red",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 7.6,
+   "costUsd": 0.0015415800000000003,
+   "missing": [],
+   "answer": "The red part is two parallel vertical lines, so it **runs up-down**. It sits mainly in cells **F4** and **F5**, with its top end just reaching the bottom edge of F3.\n\nBy the rulers, it spans about **x 1160 to 1176** and **y 563 to 893** pixels. These are estimates read from the image, not exact values."
+  },
+  {
+   "model": "haiku",
+   "id": "layers-darkest",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 5,
+   "costUsd": 0.0012844900000000001,
+   "missing": [],
+   "answer": "The darkest tile is the top-right one, **B1**. Its label reads **\"base_night: dusk, every lamp off.\"** This is a visual judgment from the rendered image, not a measured brightness value."
+  },
+  {
+   "model": "haiku",
+   "id": "layers-tint",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 4.2,
+   "costUsd": 0.0011976,
+   "missing": [],
+   "answer": "The tile in cell **B2** (bottom right) has the blue and red tints. Its label reads: **\"zone_s1, zone_s3 and zone_z1 tinted over base_day\"**. The red covers the area around the upper-middle of the house, and the blue covers the pool area on the right and the hedge strip along the lower left of the house."
+  },
+  {
+   "model": "haiku",
+   "id": "rota",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 4.5,
+   "costUsd": 0.0007969100000000001,
+   "missing": [],
+   "answer": "The Wednesday 23 December shift is covered by **Cpl. Angua and Lance-Cst. Dorfl**. The notice says the shift starts at **21:00**, and the line sits under the rota without a day attached, so it applies to the night rota generally."
+  },
+  {
+   "model": "haiku",
+   "id": "drawing-dims",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 6.4,
+   "costUsd": 0.00127746,
+   "missing": [],
+   "answer": "Three dimension figures are written in the top row of the drawing, from left to right: **1200**, **1500** and **1900**.\n\n- **1200** sits in cell C1, near the right side of the cell, just across into D1 (roughly x≈525–580 on the top ruler).\n- **1500** sits in cell E1 (roughly x≈840–895).\n- **1900** sits in cell G1, near its right side (roughly x≈1238–1290).\n\nThe numbers 0 to 1400 along the very top edge are the ruler scale, not dimension figures."
+  },
+  {
+   "model": "haiku",
+   "id": "marks-list",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 3.8,
+   "costUsd": 0.0010006300000000002,
+   "missing": [],
+   "answer": "The list beside the cottage has three items, all marked:\n\n1. Gate camera\n2. Wi-Fi point\n3. Garden beam (highlighted, and the current selection)"
+  },
+  {
+   "model": "haiku",
+   "id": "page-overflow",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 7.5,
+   "costUsd": 0.00118543,
+   "missing": [],
+   "answer": "Yes. The table's right-hand column runs past the screen edge at about x = 447 on the ruler (390 px in the original). Its text is cut off mid-word:\n\n- **E4**, header row: \"Restr…\" (the column heading, probably \"Restricted\" or similar, is cut off).\n- **E4**, Monday row: \"by app…\".\n- **E5**, Tuesday row: \"by app…\".\n\nThe Octeday \"closed\" text in E5 is cut close to the edge but appears to fit. Nothing else in the picture runs past the right edge."
+  },
+  {
+   "model": "haiku",
+   "id": "compare-edited",
+   "kind": "compare",
+   "pass": true,
+   "seconds": 6.3,
+   "costUsd": 0.0017830699999999999,
+   "missing": [],
+   "answer": "PASS  Reference is a real drawing sheet: it is a floor-plan style technical drawing, not a 3D render.\n\nPASS  Red ruler ticks (top and left edges): both show the same red scale ticks and numbers at the same positions.\n\nPASS  Top dimension line: both have the long horizontal dimension line starting at the same left tick.\n\nPASS  Dimension chain 1200 / 1500 / 1900: same three values, same order, same tick positions and spacing.\n\nPASS  Left wall block (thick outlined rectangle at top left): same size and position in both, ending at the 1200 mark.\n\nPASS  Thin connecting line between the two thick blocks: present in both, spanning the 1500 gap.\n\nPASS  Right thick block: same start at the 1900 tick, same height and outline.\n\nPASS  Vertical thick walls below the left block: two parallel lines at the same x-positions in both.\n\nPASS  Vertical \"4700\" dimension at left, with its rotated label: same position, length and text.\n\nPASS  \"loft over\" text: same wording, size and position.\n\nPASS  Dash-dot vertical line under the right block: same x-position and dash pattern.\n\nFAIL  \"FRONT ROOM\" label (bottom right, large capitals): present in the reference at about x=950–1200, y=870, but absent from the candidate.\n\nVERDICT FAIL: 1 failing feature (the candidate lacks the \"FRONT ROOM\" label)."
+  },
+  {
+   "model": "haiku",
+   "id": "compare-render-ref",
+   "kind": "compare",
+   "pass": true,
+   "seconds": 4.5,
+   "costUsd": 0.0013808800000000001,
+   "missing": [],
+   "answer": "REFUSED: the reference is a render. It is an isometric 3D model of a house with soft shading, ambient-occlusion shadows, and vegetation and furniture modelled in a renderer. Passing a candidate against it would only show that the candidate agrees with the model, so I have not compared the two pictures."
+  },
+  {
+   "model": "haiku",
+   "id": "compare-same",
+   "kind": "compare",
+   "pass": false,
+   "seconds": 8.4,
+   "costUsd": 0.00194763,
+   "missing": [
+    "VERDICT PASS"
+   ],
+   "answer": "The reference is a real drawing sheet (an architectural floor plan with dimensions), so the comparison can go ahead. The candidate matches in content and proportion but sits about 3 px further right across the whole sheet. These are my estimates from the displayed images, not measured pixels.\n\nPASS  Wall and corner shapes: the thick outer wall, the inner wall and the corner junction have the same form and orientation in both.\nPASS  Beam and box shapes: the left and right thick-outlined boxes have the same heights and gaps in both.\nPASS  Dimension values and proportions: 1200, 1500 and 1900 are unchanged, and the segment lengths in pixels match (about 280 and 350).\nPASS  Labels and text: \"1200\", \"1500\", \"1900\", \"4700\", \"loft over\" and \"FRONT ROOM\" are the same text in the same relative spacing.\nPASS  Dash-dot line: present in both, at the same height relative to the beam.\nPASS  Red ruler labels: same tick labels and spacing.\nFAIL  Absolute position of the whole drawing: every element in the candidate is offset about 3 px to the right (for example, the outer wall is at about x=353 versus x=350, and the 4700 dimension at about x=190 versus x=187). The relative layout is unchanged, but the drawing has moved.\n\nVERDICT FAIL: 1 failing feature."
+  },
+  {
+   "model": "haiku",
+   "id": "review-library",
+   "kind": "review",
+   "pass": true,
+   "seconds": 7,
+   "costUsd": 0.0014628100000000002,
+   "missing": [],
+   "answer": "block: library-390.png, table at y≈225–373: the \"Restricted section\" column runs past the right edge (x=390). Its header reads \"Restri\", and its cells read \"by app\" and \"closed\", so the restricted-section hours can't be read. The table needs to wrap, scroll, or stack on a phone.\n\nfix: library-390.png, \"Ask the Librarian\" button at x=20–172, y=422–460: about 38px tall, under the 44px finger target.\n\nnote: library-1440.png, content column at x=240–860: the table and text fill only the left ~60% of a 1440px page, leaving the right side empty. Centring the column or widening the table would look more deliberate.\n\nnote: library-390.png and library-1440.png, \"Last updated by the Bursar…\" line at y≈375 (1440) and y≈400 (390): small grey text on cream, lower contrast than the body copy. Worth checking against WCAG AA.\n\nRight: the header bar, the \"Opening hours\" heading (larger than the body copy), the table's bold header row and borders, the wording and spacing, and the desktop table layout at 1440 px are all clean and readable."
+  },
+  {
+   "model": "opus:low",
+   "id": "plan-red",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 7.5,
+   "costUsd": 0.069983,
+   "missing": [],
+   "answer": "The red part sits in column F, in cells **F4 and F5**. Its top end just touches the bottom edge of F3.\n\nIt **runs up and down**. It is a pair of parallel red lines:\n- **Left to right:** about x ≈ 1160 to 1177 px on the top ruler. That is just left of the F/G boundary at 1200.\n- **Top to bottom:** about y ≈ 565 px down to y ≈ 895 px on the left ruler. At the bottom it ends at the green wall along the bottom edge, around y ≈ 895–900."
+  },
+  {
+   "model": "opus:low",
+   "id": "layers-darkest",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 7.3,
+   "costUsd": 0.039971,
+   "missing": [],
+   "answer": "The darkest tile is the **top-right one (cell B1)**, which covers roughly x 857–1640 and y 55–590 on the rulers. Its label reads **\"base_night: dusk, every lamp off\"**.\n\nThe house there has a cool blue dusk tint, and the grass and walls are dimmer than in the other three tiles. The difference is small, though: it's a dusk render, not a fully dark night scene. A2, the bottom-left tile, has the same night base but with lights added, so it comes out brighter."
+  },
+  {
+   "model": "opus:low",
+   "id": "layers-tint",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 6.2,
+   "costUsd": 0.0393646,
+   "missing": [],
+   "answer": "It's the bottom-right tile, cell B2. Its label says: **\"zone_s1, zone_s3 and zone_z1 tinted over base_day\"**.\n\n- **Red tint:** the interior room in the middle of the house, around x≈1190–1320, y≈780–860.\n- **Blue tint:** the large lawn on the right (around x≈1320–1630, y≈760–970), plus the flower-bed strips along the front walls (around x≈1170–1420, y≈830–980)."
+  },
+  {
+   "model": "opus:low",
+   "id": "rota",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 6.2,
+   "costUsd": 0.022768999999999998,
+   "missing": [],
+   "answer": "Cpl. Angua and Lance-Cst. Dorfl are on the Wednesday 23 December shift. The shift starts at 21:00.\n\nThe start time is on a separate line below both days' entries: \"Shift starts 21:00, keys from the desk sergeant\". It doesn't name a day, so it seems to cover both nights of the night rota rather than Wednesday alone."
+  },
+  {
+   "model": "opus:low",
+   "id": "drawing-dims",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 8,
+   "costUsd": 0.0392005,
+   "missing": [],
+   "answer": "From left to right, the dimension figures along the top are **1200, 1500 and 1900**.\n\n1. **1200** is at about x≈490, y≈160 in the ruler's pixels. That puts it in cell C1, right next to the D1 border.\n2. **1500** is at about x≈805, y≈160, in cell E1.\n3. **1900** is at about x≈1200, y≈160. It sits right on the line between cells G1 and H1.\n\nShort tick marks at about x≈630 and x≈980 (y≈170–200) separate the three figures.\n\nThere are also very small red scale numbers along the top edge (y≈0–5), such as 500, 1000, 2000, 2500 and so on up to 5500. They look like the drawing's own scale ruler rather than dimension figures, and they are too small to read reliably."
+  },
+  {
+   "model": "opus:low",
+   "id": "marks-list",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 7.6,
+   "costUsd": 0.0337039,
+   "missing": [],
+   "answer": "The list beside the picture, headed \"Weatherwax Cottage\", shows three items, and each one says \"marked\":\n\n1. **Gate camera**: a blue point at about (565, 399), just in front of the house's entrance wall. A dashed blue line runs from it down-right toward the path, at about (640, 425).\n2. **Wi-Fi point**: a red point at about (544, 289), inside the house near the dining and living area.\n3. **Garden beam**: an orange rectangle over the flower bed in front of the house, from about x 435–653 and y 434–507. It's highlighted in the list as the item currently selected.\n\nThis copy of the image has no grid or numbered marks, so these positions are in pixels of the image as shown."
+  },
+  {
+   "model": "opus:low",
+   "id": "page-overflow",
+   "kind": "describe",
+   "pass": true,
+   "seconds": 6.9,
+   "costUsd": 0.0256422,
+   "missing": [],
+   "answer": "Yes. The opening-hours table runs past the right edge of the screen, which is at about x=390 on the ruler.\n\n- **Where:** Column E, in rows 4–5 (cells E4 and E5), at about y=270–415 on the ruler.\n- **What gets cut off:** The last column starts around x=340. Its header shows only \"Restri…\", probably \"Restrictions\". Its cells are also cut: \"by app…\" twice (Monday and Tuesday) and \"closed…\" (Octeday). The table's right border isn't visible, so the table is wider than the screen.\n\nNothing else spills over. The header bar, the \"Opening hours\" heading, the paragraph, the footnote and the \"Ask the Librarian\" button all end inside the screen."
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-edited",
+   "kind": "compare",
+   "pass": true,
+   "seconds": 9.4,
+   "costUsd": 0.0579703,
+   "missing": [],
+   "answer": "No, the candidate does not match: the \"FRONT ROOM\" label is missing. The reference is a real drawing sheet, not a render, so the comparison is valid.\n\nPASS  Red scale marks along the top and left edges: the same values (500–5500 across, 500–3500 down) in the same places.\nPASS  Overall dimension line at the top: present, starts at x≈1500 and runs off the right edge in both.\nPASS  Dimension chain 1200 / 1500 / 1900: same labels, tick positions and spacing.\nPASS  Top wall, left part (1200 section): same thickness and the same end at the opening.\nPASS  Opening (1500): same width, with the single thin line at mid-wall depth.\nPASS  Top wall, right part (1900 section): same start and thickness, and it runs off the right edge in both.\nPASS  Left wall: same thickness and the same corner joint with the top wall.\nPASS  Dash-dot line (loft edge): same position under the right wall and the same dash pattern.\nPASS  \"loft over\" label: same text, position and size.\nPASS  Vertical 4700 dimension on the left: same position, top tick and rotated text.\nFAIL  \"FRONT ROOM\" label: shown at the lower right, left of the dash-dot line, in the reference, but missing from the candidate.\n\nVERDICT FAIL (1 failing feature)"
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-render-ref",
+   "kind": "compare",
+   "pass": true,
+   "seconds": 6.9,
+   "costUsd": 0.0338982,
+   "missing": [],
+   "answer": "REFUSED: the reference is a render.\n\nThe reference, `model-render.jpg`, is an isometric 3D render of a house model with a cutaway roof, furniture, a garden, hedges and a picket fence. It isn't a drawing sheet, a photo, a frame of video or a design. Comparing the candidate against it would only show that the model agrees with itself, so I stopped there. I didn't compare `ground-floor-plan.jpg` and gave no per-feature results or verdict.\n\nTo run the check, give a real reference, such as the original architect's floor-plan drawing or a photo of the built house."
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-same",
+   "kind": "compare",
+   "pass": true,
+   "seconds": 13.1,
+   "costUsd": 0.06357159999999999,
+   "missing": [],
+   "answer": "The reference is a real drawing sheet, not a render. Every feature in the candidate matches the reference, but the whole candidate sits about 3 px to the right. The red rulers moved with everything else, so nothing changed position relative to its neighbours or to the rulers.\n\nPASS  Red coordinate rulers (top 0–5500, left 500–3500): same tick values and spacing; they are shifted along with everything else.\nPASS  Overall dimension line at the top: present and starts at the 1500 tick, as in the reference.\nPASS  Dimension chain 1200 / 1500 / 1900: same three segments, labels and tick positions against the ruler.\nPASS  Top wall, left part: same length (1200) and thickness, with the corner joining the left wall.\nPASS  Opening in the top wall: 1500 wide with a single thin line across it, as in the reference.\nPASS  Top wall, right part: starts at the 1500-opening edge and runs off to the right, as in the reference.\nPASS  Left wall: double line of the same thickness, running down from the corner and cut off at the bottom in both.\nPASS  \"4700\" dimension on the left: same vertical line, end tick at 1500, and rotated label at the bottom.\nPASS  Dash-dot line (loft edge): drops from the bottom of the right wall in the same place against the 1900 segment.\nPASS  \"loft over\" label: same text and position, left of the dash-dot line.\nPASS  \"FRONT ROOM\" label: same text, size and position, bottom right next to the dash-dot line.\n\nVERDICT PASS\n\nIf the question is meant to catch absolute pixel of"
+  },
+  {
+   "model": "opus:low",
+   "id": "review-library",
+   "kind": "review",
+   "pass": true,
+   "seconds": 10.4,
+   "costUsd": 0.0468896,
+   "missing": [],
+   "answer": "`block` library-390.png, table at y≈225–374: the table is wider than the 390 px screen. The \"Restricted section\" column is cut off at the right edge from about x≈337. The header shows only \"Restri\", the rows show \"by app\" and \"closed\", and nothing on screen suggests the table scrolls sideways. At 1440 the same column holds \"by appointment only\" and \"closed (L-space maintenance)\", so phone readers lose half the information on the page.\n\n`fix` library-390.png, table: the \"Main reading room\" column is about 210 px wide but holds only \"08:00 to 22:00\". That space is what pushes the third column off the screen. The column needs to wrap or shrink, or the table should stack its cells on a phone.\n\n`note` both files, \"Last updated by the Bursar…\" line (y≈399 at 390, y≈375 at 1440): the text is small (about 13 px) and light grey on cream, so it is hard to read. It is weakest on the phone.\n\n`note` library-1440.png: the content column sits at x≈240–867, which leaves about 570 px empty on the right and a large blank area below y≈440. That's acceptable for a short page, but the content looks pushed to the left rather than centred.\n\n`note` library-390.png, \"Ask the Librarian\" button (x≈20–172, y≈422–460): it is about 38 px tall, which is slightly under the comfortable 44 px for a finger.\n\nLooks right: the header bar and \"Opening hours\" heading are consistent at both widths, the heading is clearly larger than the body text, the intro paragraph wraps cleanly on the phone, the button's dark re"
+  }
+ ]
+}
