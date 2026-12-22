@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Draws the bench pictures in bench/images. Needs ImageMagick; the floorplan pictures need a checkout of
-# github.com/dawiddutoit/floorplan in FLOORPLAN; the page shots need the
+# github.com/temet-ai/floorplan in FLOORPLAN; the page shots need the
 # browser kit (ask-kit run browser shot) and python3 to serve bench/pages on 127.0.0.1:8731.
 set -euo pipefail
 cd "$(dirname "$0")"
-F=${FLOORPLAN:?set FLOORPLAN to a checkout of github.com/dawiddutoit/floorplan}/guide/pictures
+F=${FLOORPLAN:?set FLOORPLAN to a checkout of github.com/temet-ai/floorplan}/guide/pictures
 out=images
 mkdir -p "$out"
 

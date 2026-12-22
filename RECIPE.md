@@ -63,7 +63,7 @@ as square, at most 16. Commands:
   and over 8x6 parts; a part counts as moved on its own only when its peak is clear (8 standard deviations)
   and the whole picture's shift fits it under 0.6 of its own peak, so straight lines and repeats are not
   counted; after undoing the shift, pixels more than 40 levels apart are grouped into numbered regions.
-  Started from `tools/pictures/align.py` in github.com/dawiddutoit/floorplan.
+  Started from `tools/pictures/align.py` in github.com/temet-ai/floorplan.
 - `sheet`: tiles labelled with number and file name.
 - `info`: size, format, lightness and the tokens a model would spend reading it whole.
 
