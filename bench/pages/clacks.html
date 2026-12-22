@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Trunk clacks: sending rates</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #18202a; background: #eef1f4; }
+  header { background: #1c2a3a; color: #eef1f4; padding: 16px 20px; }
+  header h1 { margin: 0; font-size: 24px; }
+  main { padding: 20px; max-width: 1100px; }
+  .rate { position: relative; background: #fff; border: 1px solid #c4ccd6; border-radius: 6px; padding: 14px 16px 18px; margin: 0 0 16px; }
+  .rate h2 { font-size: 20px; margin: 0 0 4px; }
+  /* known fault: the price is placed absolutely and sits over the description text */
+  .rate .price { position: absolute; top: 44px; left: 120px; font-weight: 700; font-size: 18px; color: #8a1c1c; }
+  /* known fault: a fixed-width button that cuts its own label off */
+  .send { width: 120px; overflow: hidden; white-space: nowrap; background: #8a1c1c; color: #fff; border: 0; padding: 12px 14px; font-size: 17px; border-radius: 4px; }
+  /* known fault: 10 px small print */
+  .small { font-size: 10px; color: #4a5562; }
+</style>
+</head>
+<body>
+<header><h1>Grand Trunk clacks</h1></header>
+<main>
+  <div class="rate">
+    <h2>City message</h2>
+    <p>Within Ankh-Morpork, delivered by runner from the tower within the hour.</p>
+    <span class="price">3p a word</span>
+  </div>
+  <div class="rate">
+    <h2>Trunk message</h2>
+    <p>Along the Grand Trunk to Sto Lat, Quirm or Genua, overnight at the latest.</p>
+    <span class="price">9p a word</span>
+  </div>
+  <div class="rate">
+    <h2>Urgent</h2>
+    <p>Sent ahead of the queue; the signal tower crews clear the line for it.</p>
+    <span class="price">2/- a word</span>
+  </div>
+  <button class="send" type="button">Send a clacks message</button>
+  <p class="small">Messages carrying GNU in the overhead are passed on without charge. The Company accepts no blame for towers struck by weather, bats or Mr Lipwig.</p>
+</main>
+</body>
+</html>

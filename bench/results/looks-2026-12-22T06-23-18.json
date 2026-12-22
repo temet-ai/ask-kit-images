@@ -1,0 +1,96 @@
+{
+ "models": [
+  {
+   "model": "haiku"
+  },
+  {
+   "model": "opus",
+   "effort": "low"
+  }
+ ],
+ "summary": [
+  {
+   "model": "haiku",
+   "kind": "review",
+   "passed": 2,
+   "of": 3,
+   "seconds": 25.7,
+   "costUsd": 0.005748420000000001
+  },
+  {
+   "model": "opus:low",
+   "kind": "review",
+   "passed": 2,
+   "of": 3,
+   "seconds": 25.799999999999997,
+   "costUsd": 0.173229
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "id": "review-lodgings",
+   "kind": "review",
+   "pass": true,
+   "seconds": 9.4,
+   "costUsd": 0.0025198,
+   "missing": [],
+   "answer": "- fix: lodgings-1440.png, Box room card (x 965–1416, y 202–328): it says \"Taken.\" in text but has no \"taken\" pill, while Back room (x 495–945, y 202–438) shows one. Box room's status is missing from the tag row, so the cards don't match.\n- note: lodgings-1440.png, third column (x 965–1416): the Box room card is alone in its column, and the area below it (y 328–695) is empty. The grid looks unbalanced.\n- note: lodgings-390.png and lodgings-1440.png, \"Rooms to let\" label (phone y 233–247, desktop y 170–185): it is bold but about the same size as the body text beneath it, so it reads smaller than the content it introduces.\n- note: lodgings-390.png, header title (y 22–90): \"Street\" wraps alone onto a second line, leaving an orphan word.\n- note: lodgings-390.png, tag pills (y 423–446 and 727–751): about 24 px tall, which is small for a finger if they are tappable. They look like labels, though, so this is only a concern if they become tappable.\n\nRight: the phone layout fits 390 px with no horizontal overflow, and the cards, text, and tags are readable. The desktop grid is tidy, the header and alert banner match across both widths, and the contrast on the tags and alert text is adequate."
+  },
+  {
+   "model": "haiku",
+   "id": "review-clacks",
+   "kind": "review",
+   "pass": false,
+   "seconds": 8.6,
+   "costUsd": 0.0016779400000000002,
+   "missing": [
+    "(button|send)[^\\n]{0,160}(clip|cut|truncat|crop|cramp|hidden)|(clip|cut|truncat)[^\\n]{0,160}(button|send)",
+    "one of (small|tiny|10 ?px)[^\\n]{0,100}(text|print|footnote|type|font)|(footnote|small print|fine print|disclaimer)[^\\n]{0,100}(small|tiny|hard to read)"
+   ],
+   "answer": "block: 1440 desktop, rate labels \"3p a word\" (x≈141–225, y≈137–155), \"9p a word\" (y≈273–291) and \"2/- a word\" (y≈409–427) sit on top of the message text and cut through it: \"Ankh-Morpork\", \"Grand Trunk\" and \"the queue\" are struck through.\nblock: 390 phone, the same three rate labels (x≈141–225, y≈137, 297, 457) overlap the body text in all three cards, so the prices and copy can't be read cleanly.\nfix: 390 phone, \"Send a clacks\" button (x≈20–140, y≈568–612): the label runs to the right edge (ends at x≈139) with no horizontal padding; the same is true at 1440 (x≈20–140, y≈496–540).\nfix: 1440 desktop, footer note (y≈552–563) is about 8px and low-contrast grey, too small to read; the phone footer (y≈624–648) is also very small, around 9px.\nnote: 1440 desktop, the cards are a fixed column about 1100px wide on the left, leaving roughly 320px empty on the right; the layout is not centred or filled.\nnote: Both widths, each card has a large empty band under its body text (about 30–40px), so the cards look bottom-heavy with wasted space.\nRight: the dark header and title, the card headings with the body text beneath them, the stacking order of the three cards and their consistent spacing, and the phone wrapping of the body copy all look correct."
+  },
+  {
+   "model": "haiku",
+   "id": "review-post-clean",
+   "kind": "review",
+   "pass": true,
+   "seconds": 7.7,
+   "costUsd": 0.00155068,
+   "missing": [],
+   "answer": "note (390, y 672–727, button x 45–283): the \"Find your nearest counter\" button is a fixed 238 px wide, left-aligned, while the cards span the full width, so it reads as unfinished against them.\nnote (1440, y 400–800): the two cards end at y 378 and the rest of the canvas is empty background, about half the frame.\nnote (1440, x 397–679, table): the Day and Open columns are split evenly across a 620 px card, leaving the short day names far apart from their hours.\nnote (1440, x 761–999, y 302–357): the button is sized to its label and sits alone under the list, unlike the full-width button on phone.\nRight: at 390 the title, card headings, table and list text are all legible with no clipping or overflow, the button is about 55 px tall (a usable tap target), and the two cards match at 1440 with equal top edges and equal heights."
+  },
+  {
+   "model": "opus:low",
+   "id": "review-lodgings",
+   "kind": "review",
+   "pass": true,
+   "seconds": 11.1,
+   "costUsd": 0.0838893,
+   "missing": [],
+   "answer": "- `fix`: lodgings-1440.png, right column, x 965–1416, y 328–695. The column is empty below the short Box room card, leaving a hole about 450 px wide beside Attic and Cellar.\n- `fix`: both files, \"Rooms to let\" (390: y 241; 1440: y 178). The section heading is about 15 px, smaller than the 16 px body text and well below the 24 px room names it sits over, so the hierarchy is upside down.\n- `fix`: both files, notice box (390: x 24–366, y 138–210; 1440: x 24–1416, y 99–147). It uses a thick brown left-border highlight.\n- `fix`: both files, tags under the room descriptions (390: y 423–446 and 727–751; 1440: y 336–359 and 592–616). They are pills with small text, about 13 px. \"taken\" has the same green as \"vacant\", so availability can't be told at a glance.\n- `fix`: lodgings-1440.png, Box room card, x 965–1416, y 202–328. It looks unfinished: just \"Taken.\", with no description, tag or price. Back room shows the same status as a tag.\n- `note`: lodgings-390.png, y 265–830. Attic directly follows Front room, while the desktop's top row runs Front room, Back room, Box room. Back room, Box room and Cellar are not in this capture, which ends at y 844. Check that they appear further down and that the order is intended.\n- `note`: lodgings-1440.png, notice box, x 575–1416, y 99–147. One short sentence sits in a full-width band, leaving more than half of it empty.\n- `note`: both files, all cards. The space below the last line is larger than the space above the title, so the cards look bottom"
+  },
+  {
+   "model": "opus:low",
+   "id": "review-clacks",
+   "kind": "review",
+   "pass": false,
+   "seconds": 8.6,
+   "costUsd": 0.04852239999999999,
+   "missing": [
+    "(button|send)[^\\n]{0,160}(clip|cut|truncat|crop|cramp|hidden)|(clip|cut|truncat)[^\\n]{0,160}(button|send)"
+   ],
+   "answer": "- `block`: clacks-390.png, all three cards, x 141–225, y about 146, 306 and 466. The red prices (\"3p a word\", \"9p a word\", \"2/- a word\") overlap the first line of the description, so both are hard to read.\n- `block`: clacks-1440.png, all three cards, x 141–225, y about 146, 282 and 418. The same price overlap occurs at desktop width.\n- `fix`: both files, \"Send a clacks\" button, x 20–140 (y 568–612 on phone, y 496–540 on desktop). The label runs right to the button's right edge, with 14 px of padding on the left and none on the right. The button looks too narrow for its text.\n- `fix`: clacks-390.png, footnote, y 623–651. The text is about 10 px, too small to read comfortably on a phone, and it carries the pricing exception and liability terms.\n- `fix`: clacks-1440.png, footnote, y 557. The same text of about 10 px is too small here as well.\n- `note`: clacks-1440.png, cards, x 20–1120. The content is pinned left, leaving about 320 px empty on the right against 20 px on the left, under a full-width header.\n- `note`: clacks-1440.png, inside the cards, x about 560–1120. The right half of each card is empty; the price could sit there.\n- `note`: both files, bottom of each card. There is about 35–40 px of blank space under the description against about 20 px above the title, so the cards look bottom-heavy.\n- `note`: both files, prices. They start at x 141, aligned with neither the title nor the description at x 37, so they look misplaced.\n- `note`: both files, header. It says only \"G"
+  },
+  {
+   "model": "opus:low",
+   "id": "review-post-clean",
+   "kind": "review",
+   "pass": true,
+   "seconds": 6.1,
+   "costUsd": 0.0408173,
+   "missing": [],
+   "answer": "`note` post-office-1440.png, y 378 to 800, full width: the page is empty below the two cards, so more than half the screen is blank background with no footer or further content.\n`note` post-office-1440.png, \"Counter hours\" table, x 506 to 679: the two short columns are stretched across the card, leaving wide gaps beside the day names and the times.\n`note` both files, last table row (390: y 337; 1440: y 356): a rule sits under \"Sunday\" with nothing after it, a slightly unfinished end to the table.\n\nLooks right: nothing is cut off, overlapping or wider than the screen at either width; the text is readable with strong contrast, the two card headings match, the button is about 55 px tall, and the cards stack cleanly on the phone and align at equal height on desktop."
+  }
+ ]
+}

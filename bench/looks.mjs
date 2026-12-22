@@ -1,5 +1,8 @@
 // Which vision model each kind of look needs: every look question below, on every candidate model, once.
-//   node bench/looks.mjs [model[:effort] ...]      default: haiku opus:low
+//   node bench/looks.mjs [model[:effort] ...] [--only=id,id]      default: haiku opus:low, every question
+//   node bench/looks.mjs --regrade=bench/results/looks-<time>.json    grade saved answers again, no model call
+// `none` patterns must not match any line: the clean screen must get no `block` line. Each `flagged`
+// pattern must match a line that starts with `block` or `fix`: a fault named only as a note is not found.
 // The inputs are made the way the investigator makes them (grid copies, crops) and the answers are graded
 // with the same kind of patterns as bench/questions.json. Writes bench/results/looks-<time>.json.
 import fs from "node:fs";
@@ -9,7 +12,11 @@ import { make } from "../images.mjs";
 const here = path.dirname(new URL(import.meta.url).pathname);
 const pics = path.join(here, "images");
 const img = make({ settings: { IMAGES_CWD: pics } });
-const models = (process.argv.slice(2).length ? process.argv.slice(2) : ["haiku", "opus:low"]).map((m) => { const [model, effort] = m.split(":"); return { model, effort }; });
+const argv = process.argv.slice(2);
+const only = (argv.find((a) => a.startsWith("--only=")) ?? "").slice(7).split(",").filter(Boolean);
+const named = argv.filter((a) => !a.startsWith("--"));
+const regrade = (argv.find((a) => a.startsWith("--regrade=")) ?? "").slice(10);
+const models = (named.length ? named : ["haiku", "opus:low"]).map((m) => { const [model, effort] = m.split(":"); return { model, effort }; });
 
 const grid = async (f, o) => (await img.grid(f, o)).path;
 const Q = [
@@ -35,25 +42,56 @@ const Q = [
     expect: ["VERDICT PASS"] },
   { id: "review-library", kind: "review", files: async () => ["library-390.png", "library-1440.png"], q: "The library's opening hours page at a phone and a desktop width.",
     expect: ["(table|hours)"], any: ["(block|fix).*(table|hours|edge|cut|overflow|wide)", "(table|hours).*(block|fix)"] },
+  // Added 22 Dec 2026: faults Dawid has caught on real pages (the frontend-review rules), each measured on the page first.
+  { id: "review-lodgings", kind: "review", files: async () => ["lodgings-390.png", "lodgings-1440.png"], q: "Mrs Cake's lodgings page at a phone and a desktop width.",
+    flagged: ["(heading|rooms to let)[^\\n]*(small|hierarch|upside)|small[^\\n]*(heading|title)",
+      "(box room|third column|right column|column)[^\\n]*(empty|wasted|unused|blank|hole|short)|(empty|wasted|unused|blank|hole)[^\\n]*(column|space)",
+      "pill", "left.?border|border.?left|left (edge|bar|stripe|accent|rule)"] },
+  // The button's label is cut at the space before "message" (measured: x 139.8 in a button ending at 140), so the
+  // picture shows a whole-looking "Send a clacks" pressed against the right edge; that is the fault a look can see.
+  { id: "review-clacks", kind: "review", files: async () => ["clacks-390.png", "clacks-1440.png"], q: "The clacks company's sending rates page at a phone and a desktop width.",
+    flagged: ["overlap|on top of|over the (text|description|line)|collid|obscur|struck through",
+      "(button|send)[^\\n]*(clip|cut|truncat|crop|cramp|hidden|edge|too narrow|no (right )?padding)",
+      "(small|tiny|\\d+ ?px)[^\\n]*(text|print|footnote|type|font|read)|(footnote|small print|fine print|footer note|disclaimer)[^\\n]*(small|tiny|hard to read)"] },
+  { id: "review-post-clean", kind: "review", files: async () => ["post-office-390.png", "post-office-1440.png"], q: "The post office counters page at a phone and a desktop width.",
+    expect: ["(right|good|fine|clean|correct|clear)"], none: ["^[\\s*`>|\\d.-]*block\\b"] },
 ];
 
+const SEVERE = /^[\s*`>|\d.-]*(block|fix)\b/i;
+function grade(q, a, error) {
+  const missing = (q.expect ?? []).filter((re) => !new RegExp(re, "i").test(a));
+  if (q.any?.length && !q.any.some((re) => new RegExp(re, "i").test(a))) missing.push(`one of ${q.any.join(" | ")}`);
+  const severe = a.split("\n").filter((l) => SEVERE.test(l));
+  for (const re of q.flagged ?? []) if (!severe.some((l) => new RegExp(re, "i").test(l))) missing.push(`a block or fix line matching ${re}`);
+  for (const re of q.none ?? []) if (new RegExp(re, "im").test(a)) missing.push(`must not match ${re}`);
+  return { pass: !error && !missing.length, missing };
+}
+const line = (row) => console.log(`${row.pass ? "pass" : "FAIL"}  ${row.model.padEnd(9)} ${row.kind.padEnd(8)} ${row.id.padEnd(20)} ${String(row.seconds ?? "-").padStart(5)}s  $${(row.costUsd ?? 0).toFixed(4)}${row.pass ? "" : `  missing: ${row.missing.join(", ") || row.error}`}`);
+
 const rows = [];
-for (const m of models) {
-  for (const q of Q) {
-    const files = (await q.files()).map((f) => (path.isAbsolute(f) ? f : path.join(pics, f)));
-    let r, error;
-    try {
-      r = await img.look(files, { question: q.q || undefined, kind: q.kind, model: m.model, effort: m.effort });
-    } catch (e) {
-      error = String(e.message).slice(0, 300);
-    }
-    const a = r?.answer ?? "";
-    const missing = (q.expect ?? []).filter((re) => !new RegExp(re, "i").test(a));
-    const anyOk = !q.any?.length || q.any.some((re) => new RegExp(re, "i").test(a));
-    const pass = !error && !missing.length && anyOk;
-    const row = { model: m.model + (m.effort ? `:${m.effort}` : ""), id: q.id, kind: q.kind, pass, seconds: r?.seconds, costUsd: r?.costUsd, missing: [...missing, ...(anyOk ? [] : [`one of ${q.any.join(" | ")}`])], error, answer: a.slice(0, 1500) };
+if (regrade) {
+  for (const old of JSON.parse(fs.readFileSync(regrade, "utf8")).rows) {
+    const q = Q.find((x) => x.id === old.id);
+    if (!q || (only.length && !only.includes(q.id))) continue;
+    const row = { ...old, ...grade(q, old.answer ?? "", old.error) };
     rows.push(row);
-    console.log(`${pass ? "pass" : "FAIL"}  ${row.model.padEnd(9)} ${q.kind.padEnd(8)} ${q.id.padEnd(20)} ${String(row.seconds ?? "-").padStart(5)}s  $${(row.costUsd ?? 0).toFixed(4)}${pass ? "" : `  missing: ${row.missing.join(", ") || error}`}`);
+    line(row);
+  }
+} else {
+  for (const m of models) {
+    for (const q of Q.filter((x) => !only.length || only.includes(x.id))) {
+      const files = (await q.files()).map((f) => (path.isAbsolute(f) ? f : path.join(pics, f)));
+      let r, error;
+      try {
+        r = await img.look(files, { question: q.q || undefined, kind: q.kind, model: m.model, effort: m.effort });
+      } catch (e) {
+        error = String(e.message).slice(0, 300);
+      }
+      const a = r?.answer ?? "";
+      const row = { model: m.model + (m.effort ? `:${m.effort}` : ""), id: q.id, kind: q.kind, ...grade(q, a, error), seconds: r?.seconds, costUsd: r?.costUsd, error, answer: a };
+      rows.push(row);
+      line(row);
+    }
   }
 }
 const sum = {};
@@ -64,7 +102,7 @@ for (const r of rows) {
 }
 console.log("\nmodel     kind      passed  mean s  mean $");
 for (const s of Object.values(sum)) console.log(`${s.model.padEnd(9)} ${s.kind.padEnd(9)} ${`${s.passed}/${s.of}`.padEnd(7)} ${(s.seconds / s.of).toFixed(1).padStart(6)}  ${(s.costUsd / s.of).toFixed(4)}`);
-const out = path.join(here, "results", `looks-${new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19)}.json`);
+const out = regrade ? regrade.replace(/\.json$/, "-regraded.json") : path.join(here, "results", `looks-${new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19)}.json`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, JSON.stringify({ models, summary: Object.values(sum), rows }, null, 1));
+fs.writeFileSync(out, JSON.stringify({ ...(regrade ? { regradedFrom: path.basename(regrade) } : { models }), summary: Object.values(sum), rows }, null, 1));
 console.log(`\n${out}`);

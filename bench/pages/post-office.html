@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankh-Morpork Post Office: counters</title>
+<style>
+  /* the clean screen: nothing here should be reported as broken */
+  body { margin: 0; font: 17px/1.55 system-ui, sans-serif; color: #1d1a16; background: #f6f1e7; }
+  header { background: #3b2a1a; color: #f6f1e7; padding: 20px 32px; }
+  header h1 { margin: 0; font-size: 30px; }
+  main { padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  h2 { font-size: 23px; margin: 0 0 12px; }
+  section { background: #fffdf8; border: 1px solid #d8ccb4; border-radius: 6px; padding: 20px 24px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid #e4dccb; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 0 0 8px; }
+  a.button { display: inline-block; margin-top: 16px; background: #7a1f1f; color: #fff; text-decoration: none; padding: 14px 22px; font-size: 17px; border-radius: 4px; }
+  @media (max-width: 720px) { main { grid-template-columns: 1fr; padding: 20px; gap: 20px; } header { padding: 18px 20px; } header h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<header><h1>Ankh-Morpork Post Office</h1></header>
+<main>
+  <section>
+    <h2>Counter hours</h2>
+    <table>
+      <tr><th>Day</th><th>Open</th></tr>
+      <tr><td>Monday to Friday</td><td>08:00 to 18:00</td></tr>
+      <tr><td>Saturday</td><td>09:00 to 13:00</td></tr>
+      <tr><td>Sunday</td><td>Closed</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>At the counter</h2>
+    <ul>
+      <li>Stamps, from the penny black-and-white to the sheet of Treacle Mine Road.</li>
+      <li>Letters and parcels to anywhere the coaches run.</li>
+      <li>Collect post held for you, with something that shows your name.</li>
+    </ul>
+    <a class="button" href="#find">Find your nearest counter</a>
+  </section>
+</main>
+</body>
+</html>

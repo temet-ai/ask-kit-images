@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mrs Cake's lodgings, Elm Street</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1d1a16; background: #f6f1e7; }
+  header { background: #2f3b2a; color: #f6f1e7; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 26px; }
+  main { padding: 24px; }
+  /* known fault: the section heading (15 px) is smaller than the card titles under it (24 px) */
+  h2 { font-size: 15px; margin: 8px 0 12px; }
+  /* known fault: three fixed columns; the third holds one short card and stays mostly empty */
+  .rooms { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
+  .card { background: #fff; border: 1px solid #d8ccb4; border-radius: 6px; padding: 16px; }
+  .card h3 { font-size: 24px; margin: 0 0 8px; }
+  /* known fault: pill badges */
+  .pill { display: inline-block; border-radius: 999px; background: #e3eedc; color: #2f3b2a; padding: 2px 12px; font-size: 13px; margin: 0 6px 6px 0; }
+  /* known fault: the left-border highlight */
+  .notice { border-left: 6px solid #a3542a; background: #fbeee4; padding: 12px 16px; margin: 0 0 20px; }
+  @media (max-width: 700px) { .rooms { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>Mrs Cake's lodgings, Elm Street</h1></header>
+<main>
+  <div class="notice">Mrs Cake already knows what you are going to ask. Please knock anyway.</div>
+  <h2>Rooms to let</h2>
+  <div class="rooms">
+    <div>
+      <div class="card">
+        <h3>Front room</h3>
+        <p>Ground floor, window on Elm Street, coal fire, a bed that has stood the test of three werewolves.</p>
+        <span class="pill">vacant</span><span class="pill">werewolf-friendly</span>
+        <p>Four dollars a week, laundry included on Tuesdays.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Attic</h3>
+        <p>Under the roof, quiet, low beams. Suits a vampire who has signed the pledge, or a tall troll who stoops.</p>
+        <span class="pill">vacant</span><span class="pill">quiet</span>
+        <p>Two dollars a week.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Back room</h3>
+        <p>First floor, over the yard, washstand and a wardrobe that only sometimes holds a bogeyman.</p>
+        <span class="pill">taken</span>
+        <p>Three dollars a week.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Cellar</h3>
+        <p>Cool all year, no window, a coffin stand by arrangement. Ludmilla sees to the keys.</p>
+        <span class="pill">vacant</span><span class="pill">dark</span>
+        <p>One dollar fifty a week.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3>Box room</h3><p>Taken.</p></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

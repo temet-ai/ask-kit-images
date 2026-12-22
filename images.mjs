@@ -15,12 +15,13 @@ const TOOL = path.join(KIT_DIR, "py", "imgtool.py");
 const IMAGE = /\.(png|jpe?g|webp|gif)$/i;
 
 // The model each kind of look runs on, chosen by bench/looks.mjs (README, "How the models were picked").
-// Run of 21 Dec 2026: Haiku passed 7/7 describe and 1/1 review; on compare it passed 2/3, failing a copy
-// moved 3 px as a feature, so compare runs on Opus at low effort (3/3).
+// Runs of 21 and 22 Dec 2026: Haiku passed 7/7 describe. On compare it passed 2/3, failing a copy moved 3 px
+// as a feature; on review 3/4, listing an empty column and an upside-down heading only as notes and missing
+// the pills and the left border. Opus at low effort passed 3/3 compare and 4/4 review.
 export const LOOK = {
   describe: { model: "haiku" },
   compare: { model: "opus", effort: "low" },
-  review: { model: "haiku" },
+  review: { model: "opus", effort: "low" },
 };
 
 function notInThisAsk(what) {

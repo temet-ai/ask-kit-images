@@ -3,7 +3,7 @@
 An [ask-kit](https://github.com/temet-ai/ask-kit) kit that answers questions about image files in text, so
 the agent that asks never loads the pixels. Give `ask` a screenshot, a render, a photo, a drawing, a folder
 of frames or two images to compare, and a question. A vision model looks at annotated copies of the images
-beside the kit's measurements (Claude Haiku to describe and review, Claude Opus at low effort to compare), and
+beside the kit's measurements (Claude Haiku to describe, Claude Opus at low effort to compare and review), and
 the answer comes back with grid cells, mark numbers, pixels and the paths of the copies it looked at.
 
 Questions from its bench, each with a known answer:
@@ -111,37 +111,73 @@ Page marks send only GET and HEAD requests.
 
 ## How the models were picked
 
-`bench/looks.mjs` runs eleven look questions (seven describe, three compare, one review) once on each
-candidate model and grades each answer against patterns. Results of the run on 21 December 2026:
+`bench/looks.mjs` runs fourteen look questions (seven describe, three compare, four review) once on each
+candidate model and grades each answer against patterns. The first eleven ran on 21 December 2026 and the
+last three review questions on 22 December:
 
-| Model | describe | compare | review | Cost of one look |
+| Model | describe | compare | review | Mean cost of one look (describe, compare, review) |
 |---|---|---|---|---|
-| Claude Haiku | 7/7 | 2/3 | 1/1 | $0.0012 to $0.0017 |
-| Claude Opus, low effort | 7/7 | 3/3 | 1/1 | $0.039 to $0.052 |
+| Claude Haiku | 7/7 | 2/3 | 3/4 | $0.0012, $0.0017, $0.0018 |
+| Claude Opus, low effort | 7/7 | 3/3 | 4/4 | $0.039, $0.052, $0.055 |
 
-Haiku's one miss: given a drawing and a copy moved 3 px to the right, it saw the move and listed it as a
-failing feature. The compare instructions now say that a move of the whole picture is not a feature, but
-that change has not been run on the bench yet, so compare runs on Opus at low effort and describe and review
-run on Haiku (`LOOK` in `images.mjs`). The review bench has a single screen so far. The answers are in
-`bench/results/looks-2026-12-21T19-49-25.json`.
+Haiku's compare miss: given a drawing and a copy moved 3 px to the right, it saw the move and listed it as
+a failing feature. The compare instructions now say that a move of the whole picture is not a feature, but
+that change has not been run on the bench yet. A compare is always a look of its own: the model that
+judges gets the two pictures and the question it is asked, without the calling session's conversation.
+
+The review screens are bench pages with faults put in on purpose, each first measured on the page:
+
+- a library page whose table runs 250 px past a phone screen, with grey small print at 3.25:1 contrast and
+  a 38 px button (graded on the table only);
+- a lodgings page with an empty column, a section heading smaller than the card titles under it, pills and
+  a left-border highlight;
+- a rates page with prices printed over their text, a button too narrow for its label and 10 px small print;
+- a page with none of these faults.
+
+On the lodgings and rates pages, Opus at low effort listed every fault as `block` or `fix`. Haiku listed
+the empty column and the heading only as notes, and did not name the pills or the left border as faults.
+On the library page both called the table a `block`; Opus listed the button and the small print as notes,
+and Haiku called the button a `fix` and the small print a note. Neither put a `block` on the page without
+faults.
+
+The 22 December answers were graded twice. The patterns written before the run failed both models on the
+rates page. Both had described the button as too narrow for its label, with the text at its right edge,
+and the pattern wanted the label called cut off. The label is cut exactly at a space, so the screenshot
+shows a whole-looking label and no cut letter. Haiku also gave the small print as 8 px, which the
+small-print pattern did not accept.
+
+After the answers were read, the button and small-print patterns were widened to what the screenshot
+shows, and a rule was added for the lodgings and rates pages: a fault counts as found only when the answer
+lists it as `block` or `fix`. Graded again with these, Opus's rates answer went from fail to pass, Haiku's rates answer
+from fail to pass, and Haiku's lodgings answer from pass to fail.
+
+So describe runs on Haiku, and compare and review run on Opus at low effort (`LOOK` in `images.mjs`). The
+answers are in `bench/results/looks-2026-12-21T19-49-25.json`, `bench/results/looks-2026-12-22T06-23-18.json`
+(first grading) and `bench/results/looks-2026-12-22T06-23-18-regraded.json`.
+
+## Whole-kit bench
 
 `bench/questions.json` holds thirteen questions and two script runs for the whole kit through its
 investigator (`ask-kit kit test images`). On 21 December 2026 all 15 passed, with the investigator on Gemini
-through the Antigravity CLI (the default backend on the machine the bench ran on): a median of 22 s and 2 REPL cells a
-question. Inside that run the kit made twelve looks for $0.123 in all: nine describe looks on Haiku at $0.0015
-each, two compare looks on Opus at $0.051 each, and one review look on Haiku at $0.0064, which also read the
-owner's recorded verdicts on visual work (the file the `TASTE_FILE` setting names). The answers are in
-`bench/results/kit-test-2026-12-21.json`, with a pass or fail for each.
+through the Antigravity CLI (the default backend on the machine the bench ran on): a median of 22 s and 2
+REPL cells a question. Inside that run the kit made twelve looks for $0.123 in all: nine describe looks on
+Haiku at $0.0015 each, two compare looks on Opus at $0.051 each, and one review look on Haiku (review ran
+on Haiku until 22 December) at $0.0064, which also read the owner's recorded verdicts on visual work (the
+file the `TASTE_FILE` setting names). The answers are in `bench/results/kit-test-2026-12-21.json`, with a
+pass or fail for each.
 
 ## Cost of an image question
 
-A describe question through the kit costs about $0.01, against $0.025 for reading one image in an Opus main
-session, and a question about two images (a diff, a phone and a desktop screenshot) costs the same $0.01
-against $0.050. A compare look on Opus costs $0.05, about what reading both pictures costs; it runs on a
-separate model so that the judge sees only the two pictures and nothing the maker said about them.
+A question through the kit costs three things: the look, the investigator, and carrying the answer, which
+is all the calling session keeps. Three questions asked through `ask` on bench pictures got answers of about 260 to 430 tokens, which cost $0.005 to $0.008 to carry at the rate the images
+were carried. A look costs $0.0008 to $0.0025 on Haiku and $0.023 to $0.084 on Opus at low effort (the
+bench runs above). With Haiku as the investigator, a question that made two looks cost $0.0021 for the
+investigator; on the Antigravity CLI the investigator has no per-call price. The table adds all three, with
+the investigator on Haiku:
 
-The calling session keeps only the answer. Three questions asked through `ask` on bench pictures got answers
-of about 260 to 430 tokens, which cost $0.005 to $0.008 to carry at the rate the images were carried. The
-kit's own spend comes on top: $0.0015 for each describe look on Haiku, and the investigator. On the
-Antigravity CLI the investigator has no per-call price; with Haiku as the investigator, a question that made
-two looks cost $0.0021 for the investigator.
+| Question | Through the kit | Reading the images in an Opus main session |
+|---|---|---|
+| Describe one image | about $0.01 | $0.025 |
+| Describe two images | about $0.01 | $0.050 |
+| Compare two images (the look runs on Opus) | $0.04 to $0.07 | $0.050 |
+| Review a phone and a desktop screenshot (the look runs on Opus) | $0.05 to $0.09 | $0.050 |

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Draws the bench pictures in bench/images. Needs ImageMagick; the floorplan pictures need a checkout of
-# github.com/dawiddutoit/floorplan in FLOORPLAN; the library shots need the
+# github.com/dawiddutoit/floorplan in FLOORPLAN; the page shots need the
 # browser kit (ask-kit run browser shot) and python3 to serve bench/pages on 127.0.0.1:8731.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -28,7 +28,9 @@ python3 -m http.server 8731 --bind 127.0.0.1 --directory pages >/dev/null 2>&1 &
 server=$!
 trap 'kill $server' EXIT
 sleep 1
-ask-kit run browser shot url=http://127.0.0.1:8731/library.html widths=390,1440 dir="$PWD/$out" > /dev/null
-mv "$out/127.0.0.1_8731-390.png" "$out/library-390.png"
-mv "$out/127.0.0.1_8731-1440.png" "$out/library-1440.png"
+for page in library lodgings clacks post-office; do     # shot names its files by host, so one page at a time
+  ask-kit run browser shot url="http://127.0.0.1:8731/$page.html" widths=390,1440 dir="$PWD/$out" > /dev/null
+  mv "$out/127.0.0.1_8731-390.png" "$out/$page-390.png"
+  mv "$out/127.0.0.1_8731-1440.png" "$out/$page-1440.png"
+done
 ls "$out"
