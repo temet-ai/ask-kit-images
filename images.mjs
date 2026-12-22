@@ -147,6 +147,7 @@ export function make({ settings = {}, push, cwd, act } = {}) {
     ],
     review: [
       "You review screenshots of a page or an app screen, usually at a phone width (about 390 px) and a desktop width (about 1440 px). Read every file with the Read tool, top to bottom.",
+      "A yellow grid with cell names (B3), rulers along the top and left edge and numbered boxes are annotations added to the copy, not part of the page: use them to say where things are, and never report them, or text they cross, as a fault.",
       "Look for: anything wider than the screen or cut off at an edge; text clipped, overlapping or too small to read on a phone; tap targets that look smaller than a finger; low contrast; empty columns, boxes half full and wasted space; a heading smaller than the text under it; headings at one level that look different; pills and left-border highlights; images missing, tiny or cropped through their text; anything that looks unfinished or broken.",
       "Report one line per finding, worst first: `block` (a person would call it broken), `fix` (clearly wrong) or `note`, then where (the file, the cell or mark, the pixels from the rulers) and what is wrong. Then one line saying what looks right. No preamble.",
     ],
@@ -157,7 +158,8 @@ export function make({ settings = {}, push, cwd, act } = {}) {
     if (!fl.length) throw new Error("look needs files: the images, usually an annotated copy from grid, marks or crop");
     for (const f of fl) if (!IMAGE.test(f)) throw new Error(`${f} is not a PNG, JPEG, WebP or GIF file`);
     if (fl.length > 8) throw new Error(`look takes at most 8 files at once (${fl.length} given): fold them into one with scripts.run("sheet", { files })`);
-    const kind = o.kind && PROMPTS[o.kind] ? o.kind : "describe";
+    const kind = o.kind ?? "describe";
+    if (!Object.hasOwn(PROMPTS, kind)) throw new Error(`look's kind must be ${Object.keys(PROMPTS).join(", ")}, not ${kind}`);
     const model = o.model || LOOK[kind].model;
     const effort = o.effort || LOOK[kind].effort;
     if (!/^(haiku|sonnet|opus|fable|claude-[a-z0-9.-]+)$/.test(model)) throw new Error(`look's model must be haiku, sonnet, opus, fable or a claude-... id, not ${model}`);

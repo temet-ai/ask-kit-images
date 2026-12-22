@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { make } from "../images.mjs";
+import look from "../scripts/look.mjs";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const pics = path.join(here, "..", "bench", "images");
@@ -90,6 +91,23 @@ test("marks numbers given boxes and names their cells", async () => {
   const r = await img.marks("plan-check.jpg", [{ label: "wall", box: { x: 1155, y: 560, width: 28, height: 336 } }]);
   assert.equal(r.marks[0].n, 1);
   assert.equal(r.marks[0].cells, "F3:F5");
+});
+
+// A stand-in for the claude CLI that answers with the prompt it was given.
+const echo = path.join(process.env.ASK_KIT_STATE, "claude-echo");
+fs.writeFileSync(echo, `#!${process.execPath}\nconsole.log(JSON.stringify({ result: process.argv[3], total_cost_usd: 0 }));\n`, { mode: 0o755 });
+const seeing = make({ settings: { IMAGES_CWD: pics, CLAUDE_BIN: echo }, act: false });
+
+test("look runs the kind it is given, and a review is told the grid is not the page", async () => {
+  const r = await look({ img: seeing }, { files: ["library-390.png"], kind: "review", question: "What is broken?" });
+  assert.equal(r.kind, "review");
+  assert.match(r.answer, /You review screenshots/);
+  assert.match(r.answer, /annotations added to the copy, not part of the page/);
+});
+
+test("look describes by default and refuses a kind it does not have", async () => {
+  assert.equal((await look({ img: seeing }, { files: ["library-390.png"], question: "What is it?" })).kind, "describe");
+  await assert.rejects(look({ img: seeing }, { files: ["library-390.png"], kind: "audit" }), /kind must be describe, compare, review/);
 });
 
 test("save needs act", async () => {

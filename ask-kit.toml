@@ -1,6 +1,6 @@
 id = "temet.images"
 name = "images"
-version = "0.1.0"
+version = "0.1.1"
 min_ask_kit = "0.2.0"
 requires = ["python3", "tesseract"]
 says = "what an image file shows, answered in text so the caller never loads the pixels: a screenshot, a render, a photo, a drawing or plan, a chart, a page or app screen, or a folder of frames; where something is in it (by grid cell such as B3, by numbered mark, by pixel); the text in it with each line's place (OCR); colours at points, where a colour appears, and contrast ratios; how dark, light or blurred a part is; whether two images line up and what changed between them (shift in pixels, changed regions); a contact sheet of many frames; numbered marks over a page's elements or the desktop's windows; PASS or FAIL per feature between a reference and a render or new version; and a review of a page or screen at phone and desktop widths"
