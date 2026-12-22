@@ -1,0 +1,51 @@
+{
+ "models": [
+  {
+   "model": "haiku"
+  },
+  {
+   "model": "opus",
+   "effort": "low"
+  }
+ ],
+ "summary": [
+  {
+   "model": "haiku",
+   "kind": "compare",
+   "passed": 1,
+   "of": 1,
+   "seconds": 7.5,
+   "costUsd": 0.00196039
+  },
+  {
+   "model": "opus:low",
+   "kind": "compare",
+   "passed": 1,
+   "of": 1,
+   "seconds": 8.4,
+   "costUsd": 0.061512399999999995
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "id": "compare-tick",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 7.5,
+   "costUsd": 0.00196039,
+   "answer": "The reference is a CAD-style drawing sheet, not a render. Neither picture is shifted or scaled as a whole; both share the same frame and grid.\n\nPASS  Top dimension line: same position and length, starting at x≈350.\nPASS  1200 dimension: label, ticks at x≈350 and x≈630, and spacing match.\nPASS  1500 dimension: label, ticks at x≈630 and x≈980, and spacing match.\nFAIL  1900 dimension tick: the candidate's tick sits at x≈993, while the reference's sits at x≈980. The 1900 dimension no longer lines up with the edge of the right-hand opening it measures.\nPASS  Left opening box (1200): same position, width and thick outline, spanning x≈350 to 630.\nPASS  Right opening box: left edge at x≈980 in both, same thickness and height.\nPASS  Thin lintel line between the boxes: same position, running from x≈630 to 980.\nPASS  Left wall pair: thick outer wall at x≈350 and inner line at x≈408, unchanged.\nPASS  4700 vertical dimension: label and extent match.\nPASS  \"loft over\" label: same text and position.\nPASS  Dash-dot centreline at x≈1237: same position and style.\nPASS  \"FRONT ROOM\" label: same text, size and position.\nPASS  Red ruler numbers along the top and left edges: same values and positions.\n\nVERDICT FAIL 1"
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-tick",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 8.4,
+   "costUsd": 0.061512399999999995,
+   "answer": "The reference is a real drawing sheet (a dimensioned floor plan). The two pictures have the same framing, with no overall shift or scale.\n\nPASS  Red rulers (top and left): same marks, numbers and positions.\nPASS  Overall dimension line (top): same left tick at x≈350, and it runs off the right edge in both.\nFAIL  Tick between the 1500 and 1900 dimensions: at x≈980 in the reference, in line with the right jamb of the opening; at x≈994 in the candidate, about 14 px (about 60 mm on the ruler) to the right of that jamb.\nPASS  Other ticks on the 1200/1500/1900 line: x≈350 and x≈630 in both, in line with the wall end and the left jamb.\nPASS  Dimension texts 1200, 1500, 1900: same values and positions.\nPASS  Vertical 4700 dimension: same line, top tick at y≈350, and rotated text.\nPASS  Top wall, left piece: x≈350 to 630, y≈350 to 408 in both.\nPASS  Opening in the top wall: x≈630 to 980 in both, with the same single thin line across it.\nPASS  Top wall, right piece: starts at x≈980 with the same thickness, and runs off the right edge in both.\nPASS  Left wall: x≈350 to 408, meets the top wall the same way, and runs off the bottom in both.\nPASS  Dash-dot line: x≈1237, from the underside of the top wall downwards, same pattern.\nPASS  \"loft over\" label: same text, size and position, left of the dash-dot line.\nPASS  \"FRONT ROOM\" label: same text, size and position.\nCANNOT JUDGE  Right end of the overall and 1900 dimensions, the right end of the top wall, and the lower ends of the left wall and 4700 dimension: cut off in both pictures.\n\nVERDICT FAIL: 1 failing feature"
+  }
+ ]
+}

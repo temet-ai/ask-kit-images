@@ -78,7 +78,7 @@ look can catch.
 ## Bench
 
 `bench/questions.json`: thirteen questions and two script runs on the pictures in `bench/images`, made by
-`bench/make.sh` (see its `about` for each known answer). `bench/looks.mjs` runs the fourteen look questions
+`bench/make.sh` (see its `about` for each known answer). `bench/looks.mjs` runs the eighteen look questions
 on each candidate vision model, once, and is what picked the models in `LOOK`. The lodgings and
 rates review questions count a fault as found only when the answer lists it as `block` or `fix`. `test/images.test.mjs`
 checks the measurements with no model.

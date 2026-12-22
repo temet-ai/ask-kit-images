@@ -1,0 +1,49 @@
+{
+ "models": [
+  {
+   "model": "haiku"
+  }
+ ],
+ "summary": [
+  {
+   "model": "haiku",
+   "kind": "compare",
+   "passed": 3,
+   "of": 3,
+   "seconds": 18.700000000000003,
+   "costUsd": 0.005399020000000001
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "id": "compare-edited",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 5.9,
+   "costUsd": 0.0017480200000000003,
+   "answer": "The reference is a real architectural drawing sheet (a floor plan), not a render. Neither picture is shifted, scaled or cropped as a whole.\n\nPASS  Top dimension line: same position and extent in both.\nPASS  Dimension chain 1200 / 1500 / 1900: same values, positions and ticks in both.\nPASS  Thick wall segments at top: the two bold blocks sit at the same positions and lengths in both.\nPASS  Thin gap line between the wall segments: present in both at the same height.\nPASS  Left double-line wall: same position and spacing in both.\nPASS  Vertical dimension 4700: same value, position and orientation in both.\nPASS  \"loft over\" label: same text and position in both.\nPASS  Dash-dot centreline at right: same position and pattern in both.\nPASS  Red ruler ticks along the top and left edges: same labels and positions in both.\nFAIL  \"FRONT ROOM\" label: present in the reference at the lower right, absent from the candidate.\n\nVERDICT FAIL: 1 failing feature."
+  },
+  {
+   "model": "haiku",
+   "id": "compare-render-ref",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 4.5,
+   "costUsd": 0.0015985700000000001,
+   "answer": "REFUSED: the reference is a render. `model-render.jpg` is a rendered isometric 3D model of a house, with soft shading, foliage and a dark studio background. Passing a candidate against a render only shows that the candidate agrees with the model, so I have not compared the two pictures.\n\nThe candidate, `ground-floor-plan.jpg`, is a 2D plan drawing. To judge it, supply a real reference such as the drawing sheet or photo the plan was made from."
+  },
+  {
+   "model": "haiku",
+   "id": "compare-same",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 8.3,
+   "costUsd": 0.00205243,
+   "answer": "The reference is a drawing sheet (an architectural floor plan), not a render. The candidate is the whole picture moved about 3 px to the right, with no vertical or scale change. Relative to their neighbours, the features below are unchanged, so the shift is not judged as a feature.\n\nPASS  Top dimension line: present in both, same start tick above the 1200 span.\nPASS  1200 dimension: label and ticks present in both; the span to the 1500 tick is the same width.\nPASS  1500 dimension: label and ticks present in both; the span is the same width.\nPASS  1900 dimension: label and ticks present in both; the span is the same width.\nPASS  Thick beam, left (1200 bay): present in both, same length relative to its ticks.\nPASS  Thin connector between beams: present in both, same length and height.\nPASS  Thick beam, right: present in both, same start relative to the 1500 tick.\nPASS  Dash-dot centreline: present in both, same distance (about 257 px) from the right beam's start.\nPASS  Inner wall line near the left wall: present in both, same offset from the outer wall.\nPASS  \"loft over\" label: present in both, same position relative to the centreline.\nPASS  \"FRONT ROOM\" label: present in both, same position relative to the centreline.\nPASS  Vertical 4700 dimension and its label: present in both, same offset from the left wall.\nPASS  Red ruler labels along the top and left edges: present in both, same spacing.\n\nVERDICT PASS"
+  }
+ ]
+}

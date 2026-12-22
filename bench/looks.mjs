@@ -40,6 +40,17 @@ const Q = [
     expect: ["render"], any: ["REFUSED", "refus", "cannot (be )?(used|serve)", "not a (real|valid)"] },
   { id: "compare-same", kind: "compare", files: async () => ["drawing.jpg", "drawing-shifted.jpg"], q: "",
     expect: ["VERDICT PASS"] },
+  // Added 22 Dec 2026, after the compare instructions changed: a new page pair and a whole-picture scale.
+  { id: "compare-page-edited", kind: "compare", files: async () => ["library-1440.png", "library-changed-1440.png"], q: "",
+    expect: ["FAIL[^\\n]*(octeday|reading room|10:00)|(octeday|reading room|10:00)[^\\n]*FAIL", "VERDICT FAIL"] },
+  { id: "compare-scaled", kind: "compare", files: async () => ["drawing.jpg", "drawing-scaled.jpg"], q: "",
+    expect: ["VERDICT PASS"] },
+  // One figure changed: the 1500 dimension reads 1550 (its "0" replaced by the drawing's own "5"; 254 pixels).
+  { id: "compare-dim", kind: "compare", files: async () => ["drawing.jpg", "drawing-dim.jpg"], q: "",
+    expect: ["FAIL[^\\n]*15[05]0|15[05]0[^\\n]*FAIL", "VERDICT FAIL"] },
+  // Geometry, not text: the tick between the 1500 and 1900 spans moved 14 px right (about 60 mm at this scale).
+  { id: "compare-tick", kind: "compare", files: async () => ["drawing.jpg", "drawing-tick.jpg"], q: "",
+    expect: ["FAIL[^\\n]*(tick|1500|1900|span|dimension)", "VERDICT FAIL"] },
   { id: "review-library", kind: "review", files: async () => ["library-390.png", "library-1440.png"], q: "The library's opening hours page at a phone and a desktop width.",
     expect: ["(table|hours)"], any: ["(block|fix).*(table|hours|edge|cut|overflow|wide)", "(table|hours).*(block|fix)"] },
   // Added 22 Dec 2026: faults Dawid has caught on real pages (the frontend-review rules), each measured on the page first.

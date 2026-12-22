@@ -21,6 +21,10 @@ How to work:
   scaled copy loses. Look with `view(path)` if your REPL has it and it shows you the image; otherwise run
   `scripts.run("look", { files: [copy.path], question })`. Give the look the caller's question plus what the
   measurements found and what to confirm, and ask it to name cells, marks and ruler pixels.
+- `view` shows you the image only when the picture itself reaches you. When its result says the image was
+  not shown, was saved or offloaded to a file, or you cannot say what is in it, you have not seen it: run
+  `look` instead. Say "seen" only of what `view` or `look` showed you; a number from `colour`, `measure` or
+  `ocr` is measured, and say so.
 - A thing that is small in the picture: crop its cells at full size and look at the crop before you say
   what it is.
 - Fold many files into one `sheet` before looking; do not look at more than about four images for one

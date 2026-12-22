@@ -3,7 +3,7 @@
 // goes to a vision model through the claude CLI; fresh captures come from the browser, chrome and
 // screens kits through `ask-kit run`. Every file the kit writes goes to its scratch folder, except
 // `save`, which copies one to a path the caller names and needs act.
-import { execFile, spawn } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
@@ -15,12 +15,14 @@ const TOOL = path.join(KIT_DIR, "py", "imgtool.py");
 const IMAGE = /\.(png|jpe?g|webp|gif)$/i;
 
 // The model each kind of look runs on, chosen by bench/looks.mjs (README, "How the models were picked").
-// Runs of 21 and 22 Dec 2026: Haiku passed 7/7 describe. On compare it passed 2/3, failing a copy moved 3 px
-// as a feature; on review 3/4, listing an empty column and an upside-down heading only as notes and missing
-// the pills and the left border. Opus at low effort passed 3/3 compare and 4/4 review.
+// Runs of 21 and 22 Dec 2026: Haiku passed 7/7 describe. On compare it failed a copy moved 3 px on 21 Dec;
+// with the instructions that say a whole-picture move is not a feature it passed 7/7 (the 3 old pairs and 4
+// new: a page edit, a 92% scale, one figure changed, a tick moved 14 px), as Opus at low effort did.
+// On review Haiku passed 3/4, listing an empty column and an upside-down heading only as notes and missing
+// the pills and the left border; Opus at low effort passed 4/4.
 export const LOOK = {
   describe: { model: "haiku" },
-  compare: { model: "opus", effort: "low" },
+  compare: { model: "haiku" },
   review: { model: "opus", effort: "low" },
 };
 
@@ -320,6 +322,14 @@ export function make({ settings = {}, push, cwd, act } = {}) {
   }
 
   // ---- where recent captures are
+  // macOS saves screenshots where `defaults` says (Dawid's Mac: ~/Documents/screenshots), else on the Desktop.
+  function macScreenshots(home) {
+    try {
+      const at = execFileSync("defaults", ["read", "com.apple.screencapture", "location"], { encoding: "utf8", timeout: 3000, stdio: ["ignore", "pipe", "ignore"] }).trim();
+      if (at) return at.replace(/^~(?=\/|$)/, home);
+    } catch { /* not set */ }
+    return path.join(home, "Desktop");
+  }
   function recent(o = {}) {
     const minutes = Math.max(1, Math.min(Number(o.minutes) || 180, 60 * 24 * 14));
     const since = Date.now() - minutes * 60_000;
@@ -332,6 +342,7 @@ export function make({ settings = {}, push, cwd, act } = {}) {
       ["screens kit", path.join(home, "Pictures", "screens", today)],
       ["desk helper", `/run/user/${uid}/desk`],
       ["screenshots", path.join(home, "Pictures", "Screenshots")],
+      ...(process.platform === "darwin" ? [["macOS screenshots", macScreenshots(home)]] : []),
       ["pictures", path.join(home, "Pictures")],
       ...(o.folder ? [["given", resolve(o.folder)]] : []),
     ];

@@ -3,7 +3,7 @@
 An [ask-kit](https://github.com/temet-ai/ask-kit) kit that answers questions about image files in text, so
 the agent that asks never loads the pixels. Give `ask` a screenshot, a render, a photo, a drawing, a folder
 of frames or two images to compare, and a question. A vision model looks at annotated copies of the images
-beside the kit's measurements (Claude Haiku to describe, Claude Opus at low effort to compare and review), and
+beside the kit's measurements (Claude Haiku to describe and compare, Claude Opus at low effort to review), and
 the answer comes back with grid cells, mark numbers, pixels and the paths of the copies it looked at.
 
 Questions from its bench, each with a known answer:
@@ -65,6 +65,10 @@ Restart your agents so `ask` lists `images`. Optional: a Node `playwright` packa
 a page's elements, Hyprland's `hyprctl` and `grim` for marks over desktop windows, and the browser, chrome
 and screens kits for fresh captures.
 
+It is built on Linux. On macOS (arm64, 22 December 2026) the build and the offline test passed; marks over
+desktop windows need Hyprland, so they are Linux only, and the list of recent images includes the folder
+macOS saves screenshots to.
+
 ## What it carries
 
 Scripts return numbers and file paths. The investigator, or the kit's vision model, looks at the annotated
@@ -111,19 +115,24 @@ Page marks send only GET and HEAD requests.
 
 ## How the models were picked
 
-`bench/looks.mjs` runs fourteen look questions (seven describe, three compare, four review) once on each
-candidate model and grades each answer against patterns. The first eleven ran on 21 December 2026 and the
-last three review questions on 22 December:
+`bench/looks.mjs` runs eighteen look questions (seven describe, seven compare, four review) once on each
+candidate model and grades each answer against patterns. Eleven ran on 21 December 2026, the rest on 22
+December:
 
 | Model | describe | compare | review | Mean cost of one look (describe, compare, review) |
 |---|---|---|---|---|
-| Claude Haiku | 7/7 | 2/3 | 3/4 | $0.0012, $0.0017, $0.0018 |
-| Claude Opus, low effort | 7/7 | 3/3 | 4/4 | $0.039, $0.052, $0.055 |
+| Claude Haiku | 7/7 | 2/3, then 7/7 | 3/4 | $0.0012, $0.0018, $0.0018 |
+| Claude Opus, low effort | 7/7 | 7/7 | 4/4 | $0.039, $0.057, $0.055 |
 
-Haiku's compare miss: given a drawing and a copy moved 3 px to the right, it saw the move and listed it as
-a failing feature. The compare instructions now say that a move of the whole picture is not a feature, but
-that change has not been run on the bench yet. A compare is always a look of its own: the model that
-judges gets the two pictures and the question it is asked, without the calling session's conversation.
+On 21 December Haiku missed one compare: given a drawing and a copy moved 3 px to the right, it saw the
+move and listed it as a failing feature. The compare instructions then gained a line saying that a move,
+scale or crop of the whole picture is not a feature. On 22 December, with that line, Haiku passed all
+seven compare questions: the three from 21 December run again, and four new ones that both models ran
+once. The new ones are a page with one table cell changed, a drawing scaled to 92%, the same drawing with
+one figure changed from 1500 to 1550 (254 pixels), and the same drawing with one dimension tick moved
+14 px, about 60 mm at its scale. Both models named the moved tick and its position. A compare is always a
+look of its own: the model that judges gets the two pictures and the question it is asked, without the
+calling session's conversation.
 
 The review screens are bench pages with faults put in on purpose, each first measured on the page:
 
@@ -151,9 +160,9 @@ shows, and a rule was added for the lodgings and rates pages: a fault counts as 
 lists it as `block` or `fix`. Graded again with these, Opus's rates answer went from fail to pass, Haiku's rates answer
 from fail to pass, and Haiku's lodgings answer from pass to fail.
 
-So describe runs on Haiku, and compare and review run on Opus at low effort (`LOOK` in `images.mjs`). The
-answers are in `bench/results/looks-2026-12-21T19-49-25.json`, `bench/results/looks-2026-12-22T06-23-18.json`
-(first grading) and `bench/results/looks-2026-12-22T06-23-18-regraded.json`.
+So describe and compare run on Haiku, and review runs on Opus at low effort (`LOOK` in `images.mjs`). The
+answers are in `bench/results/`: `looks-2026-12-21T19-49-25.json`, `looks-2026-12-22T06-23-18.json` (review,
+first grading) with its `-regraded` copy, and the compare runs of 22 December (`looks-2026-12-22T06-5*`).
 
 ## Whole-kit bench
 
@@ -169,8 +178,10 @@ pass or fail for each.
 ## Cost of an image question
 
 A question through the kit costs three things: the look, the investigator, and carrying the answer, which
-is all the calling session keeps. Three questions asked through `ask` on bench pictures got answers of about 260 to 430 tokens, which cost $0.005 to $0.008 to carry at the rate the images
-were carried. A look costs $0.0008 to $0.0025 on Haiku and $0.023 to $0.084 on Opus at low effort (the
+is all the calling session keeps. Three questions asked through `ask` on bench pictures on 21 December got
+answers of about 260 to 430 tokens, which cost $0.005 to $0.008 to carry at the rate the images were
+carried. The instructions now ask for about 150 words unless the question asks for a list; on 22 December
+two describe answers ran 115 and 141 words, and a review answer 263. A look costs $0.0008 to $0.0025 on Haiku and $0.023 to $0.084 on Opus at low effort (the
 bench runs above). With Haiku as the investigator, a question that made two looks cost $0.0021 for the
 investigator; on the Antigravity CLI the investigator has no per-call price. The table adds all three, with
 the investigator on Haiku:
@@ -179,5 +190,5 @@ the investigator on Haiku:
 |---|---|---|
 | Describe one image | about $0.01 | $0.025 |
 | Describe two images | about $0.01 | $0.050 |
-| Compare two images (the look runs on Opus) | $0.04 to $0.07 | $0.050 |
+| Compare two images | about $0.01 | $0.050 |
 | Review a phone and a desktop screenshot (the look runs on Opus) | $0.05 to $0.09 | $0.050 |

@@ -1,0 +1,51 @@
+{
+ "models": [
+  {
+   "model": "haiku"
+  },
+  {
+   "model": "opus",
+   "effort": "low"
+  }
+ ],
+ "summary": [
+  {
+   "model": "haiku",
+   "kind": "compare",
+   "passed": 1,
+   "of": 1,
+   "seconds": 6.4,
+   "costUsd": 0.00197468
+  },
+  {
+   "model": "opus:low",
+   "kind": "compare",
+   "passed": 1,
+   "of": 1,
+   "seconds": 8.4,
+   "costUsd": 0.060931299999999994
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "id": "compare-dim",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 6.4,
+   "costUsd": 0.00197468,
+   "answer": "Reference is a architectural drawing sheet (plan with dimension strings and a red ruler), not a render. Both images are the same size and show no whole-picture shift or scale.\n\nPASS  Top dimension line: starts at the same point and runs off the right edge in both.\nPASS  Red ruler ticks along top and left edges: same values and positions in both.\nPASS  Dimension 1200 (left bay): same label and same tick positions in both.\nFAIL  Middle dimension label: reference reads 1500, candidate reads 1550. The tick positions are unchanged, so the drawn span matches but the annotated value differs.\nPASS  Dimension 1900 (right bay): same label and tick positions in both.\nPASS  Wall and opening outlines (thick lines at the top-left corner, the inner wall, and the 1500 gap between the two bays): same positions and thickness in both.\nPASS  Vertical dimension 4700 on the left: same label, position and orientation in both.\nPASS  \"loft over\" label: same text and position in both.\nPASS  \"FRONT ROOM\" label: same text and position in both.\nPASS  Dash-dot centre line at the right: same position and pattern in both.\n\nVERDICT FAIL: 1 failing feature (the middle dimension reads 1550 in the candidate instead of 1500)."
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-dim",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 8.4,
+   "costUsd": 0.060931299999999994,
+   "answer": "The reference is a real drawing sheet (a dimensioned floor plan). There is no whole-picture shift, scale or crop between the two.\n\nPASS  Red rulers (top and left): same ticks, labels and spacing, 500 to 5500 across and 500 to 3500 down.\nPASS  Overall dimension line (top): same left end tick, runs off the right edge in both, no figure visible in either.\nPASS  Dimension 1200: same figure, centred between the same ticks.\nFAIL  Opening dimension figure: the reference reads 1500, the candidate reads 1550. The ticks have not moved, and on the ruler they span about 1500 (2700 to 4200), so the candidate's figure also disagrees with its own drawing.\nPASS  Dimension 1900: same figure and position, line runs off the right edge in both.\nPASS  Dimension ticks (upper chain): three ticks at the same positions, in line with the wall ends.\nPASS  Left vertical dimension 4700: same figure, rotation, top tick and line.\nPASS  Top wall, left section: same length, thickness and closed right end.\nPASS  Opening in top wall: same width and position, with the same single thin line across it.\nPASS  Top wall, right section: same start and thickness, runs off the right edge in both.\nPASS  Left wall: same thickness and position, meets the underside of the top wall in the same way.\nPASS  Dash-dot line: same position and pattern, running down from the top wall.\nPASS  Label \"loft over\": same text, size and position, left of the dash-dot line.\nPASS  Label \"FRONT ROOM\": same text, size and position.\nCANNOT JUDGE  Anything beyond the right and bottom edges (overall width figure, far ends of walls and dimension lines): cut off in both pictures.\n\nVERDICT FAIL: 1 failing feature"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "models": [
+  {
+   "model": "haiku"
+  },
+  {
+   "model": "opus",
+   "effort": "low"
+  }
+ ],
+ "summary": [
+  {
+   "model": "haiku",
+   "kind": "compare",
+   "passed": 2,
+   "of": 2,
+   "seconds": 14.1,
+   "costUsd": 0.0037431800000000005
+  },
+  {
+   "model": "opus:low",
+   "kind": "compare",
+   "passed": 2,
+   "of": 2,
+   "seconds": 18.2,
+   "costUsd": 0.1209092
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "id": "compare-page-edited",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 5.5,
+   "costUsd": 0.0016437800000000003,
+   "answer": "Both pictures are screenshots of the same library opening-hours web page, not renders, so the reference is valid. Nothing is shifted, scaled or cropped; the layout lines up pixel for pixel.\n\nPASS  Header bar and title \"Unseen University Library\": same text, colour and position.\nPASS  Heading \"Opening hours\": same text and position.\nPASS  Intro sentence about bananas: same text.\nPASS  Table columns (Day, Main reading room, Restricted section): same headers and order.\nPASS  Monday row: 08:00 to 22:00, by appointment only, same in both.\nPASS  Tuesday row: 08:00 to 22:00, by appointment only, same in both.\nFAIL  Octeday, Main reading room cell: reference says \"closed\", candidate says \"10:00 to 16:00\".\nPASS  Octeday, Restricted section cell: \"closed (L-space maintenance)\" in both.\nPASS  Footnote \"Last updated by the Bursar, who was not entirely sure.\": same text.\nPASS  \"Ask the Librarian\" button: same label, colour and position.\n\nVERDICT FAIL: 1 failing feature"
+  },
+  {
+   "model": "haiku",
+   "id": "compare-scaled",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 8.6,
+   "costUsd": 0.0020994,
+   "answer": "The reference is a drawing sheet (an architectural floor plan), not a 3D render, so the comparison is valid.\n\nThe candidate is the reference scaled as a whole to about 0.92 and shifted, so I judge each feature against its neighbours. Scale check: the 1200 box is 280 px wide in the reference and 257 px in the candidate (0.92), and the 1500 span is 350 px and 323 px (0.92).\n\nPASS  Dimension string 1200/1500/1900: all three values present, in the same order, with the same relative spacing (1200 span : 1500 span ≈ 0.8 in both).\nPASS  Dimension tick marks and top extension line: present at the same break points, with the same relative positions.\nPASS  Thick wall/beam blocks: the 1200 block and the 1900 block are present; the thin line between them is present; the block height-to-width ratio is unchanged.\nPASS  Double wall at left (outer wall and inner line): both present, with the same offset from each other relative to the corner.\nPASS  Vertical 4700 dimension and its label: present, rotated the same way, on the left side of the wall, at the same relative distance from the wall.\nPASS  \"loft over\" label: present, placed at the same position relative to the wall corner (about 0.92 of the reference offset).\nPASS  \"FRONT ROOM\" label: present, same text and orientation, same relative position to the wall.\nPASS  Dash-dot centre line at right: present, same relative distance from the wall (≈0.92 scale).\nPASS  Red ruler numbers along the top and left edges: present, with matching values in the same order.\n\nVERDICT PASS"
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-page-edited",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 7.1,
+   "costUsd": 0.0547729,
+   "answer": "The reference is a web page design named as the reference, not a 3D render, so it can be judged. There is no shift, scale or crop of the whole picture.\n\nPASS  Header bar: same dark brown band, full width, same height\nPASS  Site title: \"Unseen University Library\", same position and light text\nPASS  Page background: same cream colour\nPASS  Heading: \"Opening hours\", same position, size and weight\nPASS  Intro paragraph: same wording, on one line in the same place\nPASS  Table structure: 3 columns and 4 rows including the header, same column widths, row heights and borders\nPASS  Table header row: \"Day\", \"Main reading room\", \"Restricted section\", all bold in both\nPASS  Monday row: \"08:00 to 22:00\" and \"by appointment only\" in both\nPASS  Tuesday row: \"08:00 to 22:00\" and \"by appointment only\" in both\nPASS  Octeday row, day label: \"Octeday\" in both\nFAIL  Octeday row, Main reading room: the reference says \"closed\", the candidate says \"10:00 to 16:00\"\nPASS  Octeday row, Restricted section: \"closed (L-space maintenance)\" in both\nPASS  Last-updated note: same wording, small grey text, same position\nPASS  Button: \"Ask the Librarian\", same dark red fill, white text, size and position\n\nVERDICT FAIL: 1 failing feature"
+  },
+  {
+   "model": "opus:low",
+   "id": "compare-scaled",
+   "kind": "compare",
+   "pass": true,
+   "missing": [],
+   "seconds": 11.1,
+   "costUsd": 0.0661363,
+   "answer": "The reference is a drawing sheet (a dimensioned floor plan), so it is valid.\n\nWhole-picture change: the candidate is the same picture scaled to about 92% and set inside a white margin (shifted about 56 px right and 37 px down). Features are judged relative to their neighbours.\n\nPASS  Top overall dimension line: one line with an end tick at the left wall face, running off the right edge in both.\nPASS  Dimension string 1200 / 1500 / 1900: same three values in the same order, with ticks aligned to the wall ends and opening edges.\nPASS  Left vertical dimension 4700: same value, rotated the same way, with its top tick level with the top wall's outer face.\nPASS  Top wall, left segment: same length and thickness in proportion, closed at both ends.\nPASS  Opening in top wall: same position and width, with a single thin line at mid-wall.\nPASS  Top wall, right segment: starts at the same relative point and runs off the right edge.\nPASS  Left wall: same thickness, meets the underside of the top wall at the corner, and runs off the bottom.\nPASS  Dash-dot line: one vertical line, same position under the right wall segment, same pattern.\nPASS  \"loft over\" label: same text, relative size and position, left of the dash-dot line.\nPASS  \"FRONT ROOM\" label: same text, relative size and position, below \"loft over\" and left of the dash-dot line.\nPASS  Red ruler marks: 0–5500 across the top and 500–3500 down the left, with the same spacing relative to the drawing.\nPASS  Colours: black linework and text, red ruler marks, white background in both.\nCANNOT JUDGE  Overall dimension value, and the parts of the walls and dimension lines beyond the right and bottom edges: cut off in both pictures.\n\nVERDICT PASS"
+  }
+ ]
+}
