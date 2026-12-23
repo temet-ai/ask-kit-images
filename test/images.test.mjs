@@ -28,6 +28,19 @@ test("grid writes an annotated copy no wider than 1568 px plus its rulers", asyn
   assert.ok(r.shownScale < 1);
 });
 
+test("grid enlarges a small image and keeps its rulers and cells in the original's pixels", async () => {
+  const small = path.join(process.env.ASK_KIT_STATE, "small.png");
+  fs.copyFileSync((await img.crop("plan-check.jpg", { box: "1000,500,100,60" })).path, small);
+  const { width, height } = (await img.info(small)).images[0];
+  const r = await img.grid(small);
+  const copy = (await img.info(r.path)).images[0];
+  const up = Math.max(1, Math.min(4, Math.floor(1568 / Math.max(width, height))));
+  assert.ok(up > 1);
+  assert.equal(r.shownScale, up);
+  assert.equal(r.width, width);
+  assert.ok(copy.width >= width * up && copy.height >= height * up);
+});
+
 test("crop of a cell is the cell, enlarged when small", async () => {
   const r = await img.crop("plan-check.jpg", { cells: "F4" });
   assert.equal(r.cells, "F4");

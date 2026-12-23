@@ -219,12 +219,14 @@ def cmd_grid(p):
     im = load(src)
     w, h = im.size
     cols, rows = grid_shape(w, h, p.get("cols"), p.get("rows"))
-    canvas, scale = annotate(im, cols, rows)
+    up = max(1, min(4, SHOWN // max(w, h)))   # a small photo is enlarged: at its own size a vision model misses what is in it
+    big = im.resize((w * up, h * up), Image.LANCZOS) if up > 1 else im
+    canvas, scale = annotate(big, cols, rows, unit=up)
     path = save(canvas, out_path(p, src, "grid"))
     cw, ch = w / cols, h / rows
     out = {"file": src, "width": w, "height": h, "path": path, "cols": cols, "rows": rows,
            "cells": f"A1 to {cell_name(cols - 1, rows - 1)}, each {round(cw)}x{round(ch)} px: column letter, row number; cell B3 spans x {round(cw)}-{round(2 * cw)}, y {round(2 * ch)}-{round(3 * ch)}",
-           "shownScale": round(scale, 3),
+           "shownScale": round(scale * up, 3),
            "note": "the copy has rulers in source pixels along the top and left edge; name places by cell or by those pixels"}
     return out
 

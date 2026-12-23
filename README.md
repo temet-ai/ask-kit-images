@@ -77,7 +77,7 @@ copies.
 | Script | What it gives |
 |---|---|
 | `info` | size, format, lightness, the grid it gets, and what reading it whole would cost in tokens |
-| `grid` | a copy with a labelled grid (A1, B2) and pixel rulers in the original's pixels, at the size a vision model sees |
+| `grid` | a copy with a labelled grid (A1, B2) and pixel rulers in the original's pixels, at the size a vision model sees (small images are enlarged) |
 | `crop` | full-resolution crops of cells or a box, enlarged when small, with rulers in the original's pixels |
 | `marks` | numbered boxes (set-of-mark) over a page's links, buttons, fields, headings and images from one page load, over the windows on a Hyprland monitor, or over boxes you give |
 | `ocr` | the text with each line's box, cells and confidence (tesseract) |
