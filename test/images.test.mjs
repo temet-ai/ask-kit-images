@@ -1,6 +1,7 @@
 // Offline checks of the images kit's measurements on its bench pictures (no model, no network).
 //   node test/images.test.mjs
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -58,6 +59,31 @@ test("ocr reads the rota word for word, with places", async () => {
 test("ocr finds the figures on the drawing that page layout skips", async () => {
   const r = await img.ocr("drawing.jpg");
   for (const n of ["1200", "1500", "1900", "4700", "FRONT ROOM"]) assert.match(r.text, new RegExp(n));
+});
+
+test("grid gives a large image close-ups that cover it, and look takes a script's result as a file", async () => {
+  const big = path.join(process.env.ASK_KIT_STATE, "big.png");
+  execFileSync(path.join(here, "..", ".venv", "bin", "python"), ["-c", "import sys; from PIL import Image; Image.open(sys.argv[1]).resize((3064, 1578)).save(sys.argv[2])", path.join(pics, "layers.jpg"), big]);
+  const r = await img.grid(big);
+  assert.equal(r.closeUps.length, 2);
+  assert.equal(r.closeUps[0].box.x, 0);
+  assert.ok(r.closeUps[1].box.x < r.closeUps[0].box.width);
+  assert.equal(r.closeUps[1].box.x + r.closeUps[1].box.width, 3064);
+  assert.ok(r.closeUps.every((c) => c.shownScale > 0.9 && fs.existsSync(c.path)));
+  assert.equal((await img.info(r.closeUps)).images.length, 2);
+  assert.equal((await img.grid("layers.jpg")).closeUps, undefined);
+});
+
+test("crop stretches faint contrast to black and white", async () => {
+  const faint = path.join(process.env.ASK_KIT_STATE, "faint.png");
+  execFileSync(path.join(here, "..", ".venv", "bin", "python"), ["-c", "import sys; from PIL import Image; im = Image.new('RGB', (200, 100), (120, 125, 120)); im.paste((105, 110, 105), (60, 20, 90, 80)); im.save(sys.argv[1])", faint]);
+  const at = async (o) => (await img.colour((await img.crop(faint, { box: "0,0,200,100", ...o })).path, { find: "#000000", tolerance: 5 })).find.groups?.[0]?.pixels ?? 0;
+  assert.ok((await at({ contrast: true })) > 10000);
+  assert.ok((await at({})) < 5000);
+});
+
+test("colour says when a point is outside the image", async () => {
+  await assert.rejects(() => img.colour("plan-check.jpg", { at: "5000,5" }), /point 5000,5 is outside the 1400x/);
 });
 
 test("colour finds the red wall of the plan check in column F", async () => {

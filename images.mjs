@@ -98,6 +98,7 @@ export function make({ settings = {}, push, cwd, act } = {}) {
   } catch { /* nothing to clear */ }
 
   const resolve = (f) => {
+    if (f && typeof f === "object") f = f.path ?? f.file;   // what grid, crop, marks or sheet returned
     if (typeof f !== "string" || !f.trim()) throw new Error("give an image file path");
     const s = f.trim();
     const full = s.startsWith("~/") ? path.join(os.homedir(), s.slice(2)) : path.resolve(base, s);

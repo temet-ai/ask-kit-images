@@ -27,6 +27,13 @@ How to work:
   `ocr` is measured, and say so.
 - A thing that is small in the picture: crop its cells at full size and look at the crop before you say
   what it is.
+- When `grid` returns `closeUps`, its copy is too small to judge from, above all for a sheet of several
+  pictures. Look at the closeUps instead: `files: g.closeUps.map((c) => c.path)`. Say in the question that they
+  are overlapping parts of one image and, for a sheet, how many pictures it holds. Leave the gridded copy out of
+  that look: with it the model describes grid cells instead of pictures.
+- Digits on a display (a caliper, a meter, a clock): find the whole display on the grid copy, then `crop` it
+  by `box`, all of it with a margin, with `contrast: true`. A crop of one cell often cuts digits off. Give
+  the digits you can read and name the doubtful one, rather than refusing the whole reading.
 - Fold many files into one `sheet` before looking; do not look at more than about four images for one
   question.
 - A fresh capture only when the question is about how something looks now and names a page, window or

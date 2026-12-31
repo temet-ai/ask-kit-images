@@ -214,6 +214,23 @@ def frame(shown, k, origin=(0, 0), cols=0, rows=0, grid=True):
     return canvas
 
 
+def close_ups(im, src, p, cols, rows):
+    """A large image cut into at most 6 overlapping pieces, each shown at or near its own size."""
+    w, h = im.size
+    side = 1700
+    while -(-w // side) * -(-h // side) > 6:
+        side = round(side * 1.1)
+    nx, ny = -(-w // side), -(-h // side)
+    out = []
+    for r in range(ny):
+        for c in range(nx):
+            box = [max(0, round(c * w / nx) - 40), max(0, round(r * h / ny) - 40), min(w, round((c + 1) * w / nx) + 40), min(h, round((r + 1) * h / ny) + 40)]
+            canvas, scale = annotate(im.crop(box), 0, 0, origin=(box[0], box[1]), grid=False)
+            out.append({"path": save(canvas, out_path(p, src, f"part{len(out) + 1}", ".jpg")), "cells": cells_of(box, w, h, cols, rows),
+                        "box": {"x": box[0], "y": box[1], "width": box[2] - box[0], "height": box[3] - box[1]}, "shownScale": round(scale, 3)})
+    return out
+
+
 def cmd_grid(p):
     src = p["file"]
     im = load(src)
@@ -228,6 +245,9 @@ def cmd_grid(p):
            "cells": f"A1 to {cell_name(cols - 1, rows - 1)}, each {round(cw)}x{round(ch)} px: column letter, row number; cell B3 spans x {round(cw)}-{round(2 * cw)}, y {round(2 * ch)}-{round(3 * ch)}",
            "shownScale": round(scale * up, 3),
            "note": "the copy has rulers in source pixels along the top and left edge; name places by cell or by those pixels"}
+    if scale * up < 0.6:
+        out["closeUps"] = close_ups(im, src, p, cols, rows)
+        out["note"] += f". It is shown at {round(scale * up * 100)}% and loses small parts: judge from the closeUps, which cover the whole image at a larger size with source pixels on their rulers"
     return out
 
 
@@ -240,6 +260,8 @@ def cmd_crop(p):
     pad = int(p.get("pad", 0))
     box = [max(0, box[0] - pad), max(0, box[1] - pad), min(w, box[2] + pad), min(h, box[3] + pad)]
     part = im.crop(box)
+    if p.get("contrast"):   # faint digits on a display: grey, with the darkest and lightest 1% stretched to black and white
+        part = ImageOps.autocontrast(part.convert("L"), cutoff=1).convert("RGB")
     pw, ph = part.size
     up = 1
     while max(pw, ph) * up * 2 <= 1000 and up < 4:   # small crops are enlarged so small text and edges are read at full size
@@ -441,6 +463,8 @@ def cmd_colour(p):
         samples = []
         for x, y in pts:
             x, y = int(x), int(y)
+            if not (0 <= x < w and 0 <= y < h):
+                raise SystemExit(json.dumps({"error": f"point {x},{y} is outside the {w}x{h} image (x 0-{w - 1}, y 0-{h - 1})"}))
             patch = a[max(0, y - 1): y + 2, max(0, x - 1): x + 2].reshape(-1, 3)
             samples.append({"at": [x, y], "hex": hexc(np.median(patch, axis=0)), "cells": cells_of((x, y, x + 1, y + 1), w, h, cols, rows)})
         out["samples"] = samples

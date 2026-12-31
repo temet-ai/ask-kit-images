@@ -17,10 +17,11 @@ declare const img: {
   info(files: string | string[]): Promise<{ images: { file: string; format: string; mode: string; width: number; height: number; bytes: number; lightness: number; grid: string; tokensIfRead: number }[] }>;
 
   // A copy with the grid labelled and rulers in source pixels on the top and left, at most 1568 px on the long side; a small image is enlarged up to 4x (shownScale over 1).
-  grid(file: string, o?: Grid): Promise<{ file: string; width: number; height: number; path: string; cols: number; rows: number; cells: string; shownScale: number }>;
+  // An image shown under 60% also gets closeUps: up to 6 overlapping pieces that cover it at a larger size, rulers in source pixels.
+  grid(file: string, o?: Grid): Promise<{ file: string; width: number; height: number; path: string; cols: number; rows: number; cells: string; shownScale: number; closeUps?: { path: string; cells: string; box: Box; shownScale: number }[] }>;
 
-  // A full-resolution crop of cells or a box, enlarged up to 4x when small, rulers in source pixels. grid: true draws a finer grid on it.
-  crop(file: string, o: Region & Grid & { pad?: number; grid?: boolean }): Promise<{ file: string; region: string; box: Box; cells: string; path: string; enlarged: number }>;
+  // A full-resolution crop of cells or a box, enlarged up to 4x when small, rulers in source pixels. grid: true draws a finer grid on it; contrast: true makes it grey with its contrast stretched, for faint digits.
+  crop(file: string, o: Region & Grid & { pad?: number; grid?: boolean; contrast?: boolean }): Promise<{ file: string; region: string; box: Box; cells: string; path: string; enlarged: number }>;
 
   // Numbered boxes over items you give (any extra fields come back in the legend).
   marks(file: string, items: ({ box: Box } & Record<string, unknown>)[]): Promise<{ path: string; marks: ({ n: number; box: Box; cells: string } & Record<string, unknown>)[] }>;
